@@ -91,7 +91,7 @@ Two industry transitions are already underway. Both depend on clean product data
 \datechipteal{NOW (2026)}\\[3pt]
 \tagline{You are here.}
 \collabel{What's happening}
-GS1 Sunrise transition period is active. Retailers are upgrading point-of-sale systems to accept 2D barcodes alongside traditional UPCs. Some retailers, including Walmart, have communicated supplier requirements ahead of the 2027 target. Dual-marking (1D + 2D barcodes on the same package) is the current best practice during transition.
+GS1 US lists first steps for the transition: for retailers, ``Install optical scanners that are Sunrise-capable to read 2D barcodes''; for brands, ``Add 2D barcodes to existing packaging.''
 
 \collabel{What your product master needs today}
 \begin{itemize}
@@ -101,31 +101,30 @@ GS1 Sunrise transition period is active. Retailers are upgrading point-of-sale s
 \end{itemize}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.24\textwidth}
-\datechipred{DEC 31, 2027 — GS1 Sunrise}\\[3pt]
-\tagline{Retail POS systems must accept 2D barcodes.}
+\datechipred{2027: GS1 Sunrise}\\[3pt]
+\tagline{A milestone in the transition to 2D barcodes (GS1 US).}
 \collabel{What happens}
-Retailers' point-of-sale systems must be capable of scanning and processing 2D barcodes, including GS1 Digital Link QR codes, at checkout. UPC barcodes will continue to work. But the 2D barcode becomes the primary carrier of product data at point of sale.
+GS1 US calls Sunrise 2027 ``a milestone in the transition to 2D barcodes'' and says the initiative supports retailers in making sure their point-of-sale (POS) systems can read 2D barcodes. It also says ``it is not necessary to implement all the capabilities of 2D by that date.'' GS1 US gives the year, not a day.
 
 \collabel{What this requires from you}
 \begin{itemize}
 \item Valid GTINs. A GS1 Digital Link QR code is built on a GTIN. If the GTIN is wrong, the QR code is wrong. There is no workaround.
 \item Product data registered in GS1-certified data pools (OneWorldSync, 1WorldSync, or equivalent). The QR code points to a resolver that looks up product data. If the product data isn't registered, the resolver returns nothing.
-\item Packaging updated to include 2D barcodes. This requires artwork changes with lead times of 3 to 12 months depending on your packaging supply chain.
+\item Packaging updated to include 2D barcodes.
 \end{itemize}
 
 \collabel{If you're not ready}
-Your products can still scan via UPC. But retailers that have moved to 2D-first workflows may flag non-compliant products. Retailer-specific mandates may be more stringent than the GS1 baseline. Products without 2D barcodes lose access to the enhanced data capabilities (batch tracking, expiration dates, promotional linking) that retailers are building into their systems.
+GS1 US says ``the UPC barcode isn't going away.'' A 2D barcode built on an invalid GTIN carries the same error.
 \end{minipage}\hfill
 \begin{minipage}[t]{0.34\textwidth}
 \datechipcoral{JUL 20, 2028 — FSMA Rule 204}\\[3pt]
 \tagline{FDA food traceability compliance deadline.}
 \collabel{What happens}
-All covered entities in the food supply chain must maintain and share Key Data Elements (KDEs) at Critical Tracking Events (CTEs) for foods on the FDA's Food Traceability List. Records must be producible in electronic, sortable format within 24 hours of an FDA request. This deadline was originally January 20, 2026. FDA extended it by 30 months in March 2025 to allow industry-wide coordination.
+All covered entities in the food supply chain must maintain and share Key Data Elements (KDEs) at Critical Tracking Events (CTEs) for foods on the FDA's Food Traceability List. Records must be producible in electronic, sortable format within 24 hours of an FDA request. This deadline was originally January 20, 2026. FDA has proposed a 30-month extension to July 20, 2028, and Congress has directed FDA not to enforce the rule before that date.
 
 \collabel{What this requires from you}
 \begin{itemize}
-\item Accurate GTINs as the product identifier backbone. The traceability system tracks products by GTIN. If the GTIN is wrong, the traceability chain breaks.
-\item Lot-level tracking capability tied to accurate product identifiers
+\item Lot-level tracking capability
 \item Systems that can capture and share traceability data with supply chain partners and FDA on request
 \item The ability to trace any covered product from source to point of sale within 24 hours
 \end{itemize}
@@ -134,13 +133,13 @@ All covered entities in the food supply chain must maintain and share Key Data E
 Any entity that manufactures, processes, packs, or holds foods on the FDA's Food Traceability List. This includes many specialty food categories: fresh and fresh-cut produce, soft cheeses, shell eggs, fresh herbs, certain seafood, nut butters, and foods containing these as ingredients in their listed form.
 
 \collabel{If you're not ready}
-Non-compliance with a federal regulation. FDA enforcement actions. Beyond enforcement, retailers are already adding ``FSMA 204 ready'' as a qualification criterion in supplier evaluations. Non-compliance is not just a regulatory risk. It is a market access risk.
+Non-compliance with a federal regulation. FDA enforcement actions.
 \end{minipage}\hfill
 \begin{minipage}[t]{0.16\textwidth}
 \datechip{2028–2029 — Post-compliance}\\[3pt]
 \tagline{The new baseline.}
 \collabel{What's true after both transitions}
-Product data quality is no longer optional infrastructure. It is the foundation for barcode scanning, food traceability, and retailer compliance. Companies that fixed their product master for GS1 Sunrise simultaneously built the infrastructure for FSMA 204 compliance, because both transitions depend on the same thing: valid, complete, registered product identifiers.
+Product data quality is no longer optional infrastructure. It is the foundation for barcode scanning, food traceability, and retailer compliance.
 \end{minipage}
 
 \vspace{6pt}
@@ -163,9 +162,7 @@ chk <- data.frame(
     "Lot-level tracking operational",
     "2D barcode on packaging",
     "24-hour traceability response capability"),
-  `GS1 Sunrise` = c("Required","Required","Required","Required","Required",
-                    "Required","Required","—","Required","—"),
-  `FSMA 204`    = c("Required","Required","—","—","—","Required","—",
+  `FSMA 204`    = c("—","—","—","—","—","Required","—",
                     "Required","—","Required"),
   Status = rep("$\\square$", 10),
   check.names = FALSE,
@@ -173,9 +170,9 @@ chk <- data.frame(
 
 cat("\\rowcolors{2}{chbgpaler}{white}\n")
 cat(kable(chk, format = "latex", booktabs = TRUE, escape = FALSE,
-          align = c("c","l","c","c","c"),
+          align = c("c","l","c","c"),
           linesep = "") , "\n")
 ```
 
 \vspace{4pt}
-\noindent\textit{\small\color{chtextmuted}\textbf{Source note:} GS1 Sunrise dates from GS1 US (gs1us.org). FSMA 204 dates from FDA (fda.gov). The FSMA 204 compliance date was extended from January 20, 2026 to July 20, 2028 by FDA notice dated March 20, 2025. Requirements are summarized for specialty food manufacturers. Consult the full regulations and your legal counsel for applicability to your specific products and operations.}
+\noindent\textit{\small\color{chtextmuted}\textbf{Source note:} GS1 Sunrise wording from GS1 US, Sunrise 2027, \url{https://www.gs1us.org/industries-and-insights/by-topic/sunrise-2027}, and 2D Barcodes, \url{https://www.gs1us.org/upcs-barcodes-prefixes/2d-barcodes}, checked December 6, 2026. FSMA 204 dates from FDA (fda.gov). The original FSMA 204 compliance date was January 20, 2026. FDA has proposed moving it to July 20, 2028, and Congress has directed FDA not to enforce the rule before that date (FDA, Food Traceability Rule page, Compliance Date section, \url{https://www.fda.gov/food/food-safety-modernization-act-fsma/fsma-final-rule-requirements-additional-traceability-records-certain-foods}, checked December 6, 2026). Requirements are summarized for specialty food manufacturers. Consult the full regulations and your legal counsel for applicability to your specific products and operations.}
