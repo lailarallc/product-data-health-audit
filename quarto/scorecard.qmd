@@ -84,7 +84,7 @@ execute:
 \rowcolor{chbgpaler} 10 & Checked, and fewer than 10\% fail \\
                     15 & All GTINs pass mod-10 check digit validation \\
 \end{tabular}
-\whymatters{An invalid GTIN triggers automated chargebacks at every retailer, every month, until it's fixed. It also breaks any 2D barcode built on that GTIN, and FSMA 204 traceability. This is the single highest-leverage data quality dimension.}
+\whymatters{An invalid GTIN triggers automated chargebacks at every retailer, every month, until it's fixed. It also breaks any 2D barcode built on that GTIN. This is the single highest-leverage data quality dimension.}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.49\textwidth}
 \dimhead{2. Required field completeness}{0–15}
@@ -170,7 +170,7 @@ execute:
 \rowcolor{chbgpaler} 10 & Action plan in place, partially implemented \\
                     15 & Fully prepared: valid GTINs, registered data pool, 2D barcodes on packaging, lot-level traceability operational \\
 \end{tabular}
-\whymatters{These are not future concerns. GS1 Sunrise transition is active now. FSMA 204 compliance is required by July 2028. Both depend on accurate product identifiers. Preparing for one prepares you for both.}
+\whymatters{These are not future concerns. GS1 Sunrise transition is active now. FDA has proposed July 20, 2028 as the FSMA 204 compliance date.}
 \end{minipage}
 
 \vspace{6pt}
