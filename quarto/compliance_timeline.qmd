@@ -124,8 +124,7 @@ All covered entities in the food supply chain must maintain and share Key Data E
 
 \collabel{What this requires from you}
 \begin{itemize}
-\item Accurate GTINs as the product identifier backbone. The traceability system tracks products by GTIN. If the GTIN is wrong, the traceability chain breaks.
-\item Lot-level tracking capability tied to accurate product identifiers
+\item Lot-level tracking capability
 \item Systems that can capture and share traceability data with supply chain partners and FDA on request
 \item The ability to trace any covered product from source to point of sale within 24 hours
 \end{itemize}
@@ -140,7 +139,7 @@ Non-compliance with a federal regulation. FDA enforcement actions.
 \datechip{2028–2029 — Post-compliance}\\[3pt]
 \tagline{The new baseline.}
 \collabel{What's true after both transitions}
-Product data quality is no longer optional infrastructure. It is the foundation for barcode scanning, food traceability, and retailer compliance. Companies that fixed their product master for GS1 Sunrise simultaneously built the infrastructure for FSMA 204 compliance, because both transitions depend on the same thing: valid, complete, registered product identifiers.
+Product data quality is no longer optional infrastructure. It is the foundation for barcode scanning, food traceability, and retailer compliance.
 \end{minipage}
 
 \vspace{6pt}
@@ -163,9 +162,7 @@ chk <- data.frame(
     "Lot-level tracking operational",
     "2D barcode on packaging",
     "24-hour traceability response capability"),
-  `GS1 Sunrise` = c("Required","Required","Required","Required","Required",
-                    "Required","Required","—","Required","—"),
-  `FSMA 204`    = c("Required","Required","—","—","—","Required","—",
+  `FSMA 204`    = c("—","—","—","—","—","Required","—",
                     "Required","—","Required"),
   Status = rep("$\\square$", 10),
   check.names = FALSE,
@@ -173,7 +170,7 @@ chk <- data.frame(
 
 cat("\\rowcolors{2}{chbgpaler}{white}\n")
 cat(kable(chk, format = "latex", booktabs = TRUE, escape = FALSE,
-          align = c("c","l","c","c","c"),
+          align = c("c","l","c","c"),
           linesep = "") , "\n")
 ```
 
