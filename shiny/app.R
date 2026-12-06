@@ -405,11 +405,6 @@ ui <- page_navbar(
                  "deauthorize SKUs that fail their checks, and the per-SKU ",
                  "remediation cost rises as the GS1 Sunrise 2027 deadline ",
                  "approaches and emergency-rate fixes become the only option."),
-          tags$p(style = paste0("color:", PAL$text_muted, "; max-width:60ch;"),
-                 "Major retailers aren't waiting for federal deadlines. ",
-                 "Walmart and Kroger set their own supplier traceability ",
-                 "deadlines in 2025. Dozens of retailers and wholesalers have ",
-                 "set their own deadlines ahead of the FDA's."),
 
           tags$hr(),
 
