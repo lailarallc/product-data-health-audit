@@ -60,7 +60,10 @@ def main() -> None:
     # ---- demo (clean path) --------------------------------------------------
     _, items = _rows(con, "product_master", ITEM_COLS)
     _, cbs = _rows(con, "chargebacks", CB_COLS)
-    cbs_sample = cbs[:600]  # a representative sample validates structure
+    # The full ledger, not a slice: the first 600 rows held all 275 field-tagged
+    # chargebacks, so a 600-row cut showed the five fields at ~95% of dollars
+    # against 63.8% on the full 2,873-row ledger (owner, 2026-12-05).
+    cbs_sample = cbs
 
     _write(os.path.join(FIX, "demo", "item_master.csv"), ITEM_COLS, items)
     _write(os.path.join(FIX, "demo", "chargebacks.csv"), CB_COLS, cbs_sample)
