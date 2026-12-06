@@ -103,7 +103,7 @@ readiness_band <- function(P) {
                      body  = "Your pass rate clears the bar. Maintain it through the GS1 transition window.")
   else if (P >= 0.7) list(label = "On track",
                           color = PAL$chicago,  bg = "#e8eaf4",
-                          body  = "Failing SKUs are a manageable workload. Address them before Q4 2027.")
+                          body  = "Failing SKUs are a manageable workload. Address them ahead of Sunrise 2027.")
   else if (P >= 0.4) list(label = "At risk",
                           color = "#7e1f34",    bg = "#fbe9ed",
                           body  = "Less than 70% passing. The failing SKUs are blockers for both compliance transitions.")
@@ -115,7 +115,8 @@ readiness_band <- function(P) {
 # Cost-of-Delay model: cumulative cost as a function of months waited.
 # Three components add up: chargebacks accrue monthly, shelf loss scales
 # linearly with time, and an emergency-remediation multiplier kicks in as
-# the deadline approaches.
+# the model's anchor date approaches. GS1 US names only the year 2027; the
+# end-of-year anchor is a model assumption and is labelled as one in the UI.
 emergency_mult <- function(months_waited, months_to_deadline) {
   remaining <- months_to_deadline - months_waited
   if (remaining > 12)      1.0
@@ -403,8 +404,9 @@ ui <- page_navbar(
                  "Three things add up while a data defect sits unfixed: ",
                  "chargebacks accrue every month, shelf is lost as retailers ",
                  "deauthorize SKUs that fail their checks, and the per-SKU ",
-                 "remediation cost rises as the GS1 Sunrise 2027 deadline ",
-                 "approaches and emergency-rate fixes become the only option."),
+                 "remediation cost rises to emergency rates as 2027 runs out. ",
+                 "That timing is a model assumption: GS1 US names the year ",
+                 "2027, not a day."),
 
           tags$hr(),
 
@@ -428,9 +430,10 @@ ui <- page_navbar(
                   style = "font-size:1.05rem;"),
           plotOutput("cod_curve", height = "320px"),
           tags$div(class = "form-text",
-                   "The dashed marker shows the GS1 Sunrise 2027 deadline. ",
-                   "After the deadline, fixes are still possible, but cost ",
-                   "an emergency-rate premium and don't recover lost shelf.")
+                   "The dashed marker is the model's assumed end of 2027, ",
+                   "after which fixes carry an emergency-rate premium and ",
+                   "don't recover lost shelf. GS1 US names the year 2027, ",
+                   "not a day.")
         )
       )
     )
@@ -653,16 +656,16 @@ server <- function(input, output, session) {
 
   # ---- Compliance block + timeline ----
   output$compliance_block <- renderUI({
-    days_gs1  <- as.numeric(GS1_SUNRISE - TODAY)
     days_fsma <- as.numeric(FSMA_204    - TODAY)
     rb <- readiness_band(inp()$P)
     div(
       div(style = "display:flex; gap:24px; flex-wrap: wrap; margin-bottom: 8px;",
         div(
           tags$strong("GS1 Sunrise 2027:"),
-          " ",
-          if (days_gs1 > 0) sprintf("%d days from today (%s)", days_gs1, format(GS1_SUNRISE, "%b %Y"))
-          else              "deadline has passed"
+          " a milestone in the transition to 2D barcodes (",
+          tags$a(href = "https://www.gs1us.org/industries-and-insights/by-topic/sunrise-2027",
+                 target = "_blank", rel = "noopener", "GS1 US"),
+          ")."
         ),
         div(
           tags$strong("FSMA Rule 204:"),
@@ -679,13 +682,15 @@ server <- function(input, output, session) {
   })
 
   output$timeline_plot <- renderPlot({
+    # GS1 US names only the year, so Sunrise is drawn as all of 2027.
     deadlines <- data.frame(
-      x   = c(TODAY, GS1_SUNRISE, FSMA_204),
+      x   = c(TODAY, FSMA_204),
       lbl = c(paste0("Today (", format(TODAY, "%b %Y"), ")"),
-              paste0("GS1 Sunrise 2027 (", format(GS1_SUNRISE, "%b %Y"), ")"),
               paste0("FSMA Rule 204 (", format(FSMA_204, "%b %Y"), ")")),
-      col = c(PAL$teal, PAL$red, PAL$coral)
+      col = c(PAL$teal, PAL$coral)
     )
+    sunrise_start <- as.Date("2027-01-01")
+    sunrise_end   <- as.Date("2027-12-31")
     xmin <- TODAY - 60
     xmax <- max(FSMA_204, TODAY) + 90
 
@@ -693,6 +698,11 @@ server <- function(input, output, session) {
       annotate("rect", xmin = xmin, xmax = xmax,
                ymin = 0.45, ymax = 0.55,
                fill = PAL$bg_pale) +
+      annotate("rect", xmin = sunrise_start, xmax = sunrise_end,
+               ymin = 0.42, ymax = 0.58, fill = PAL$red, alpha = 0.35) +
+      annotate("text", x = sunrise_start + (sunrise_end - sunrise_start) / 2,
+               y = 0.22, label = "GS1 Sunrise 2027", color = PAL$red,
+               size = 3.6, fontface = "bold") +
       geom_point(aes(x = x, y = 0.5, color = col), size = 6) +
       geom_text(aes(x = x, y = 0.78, label = lbl, color = col),
                 size = 3.6, fontface = "bold") +
@@ -717,7 +727,6 @@ server <- function(input, output, session) {
     failing  <- round(v$N * (1 - v$P))
     density  <- debt_density(v$N, v$C, v$A)
     band     <- density_band(density)
-    days_gs1 <- as.numeric(GS1_SUNRISE - TODAY)
     rb       <- readiness_band(v$P)
 
     density_fmt <- paste0("$", formatC(round(density), big.mark = ",", format = "d"))
@@ -733,8 +742,8 @@ server <- function(input, output, session) {
       " sits in the ", tags$b(style = paste0("color:", band$color), band$label),
       " band. A pass rate of ", tags$b(sprintf("%.0f%%", v$P * 100)),
       " means ", tags$b(failing, " SKUs"),
-      " currently fail retailer readiness — and the GS1 Sunrise 2027 ",
-      "deadline arrives in ", tags$b(max(0, days_gs1), " days"), ". ",
+      " currently fail retailer readiness. GS1 US calls Sunrise 2027 ",
+      "a milestone in the transition to 2D barcodes. ",
       rb$body, " ",
       "Doubling SKU count without addressing the underlying defect rate ",
       "lifts the annual cost to ",
@@ -773,7 +782,7 @@ server <- function(input, output, session) {
                y = 0, yend = max(df$total_cost) * 1.02,
                linetype = "dashed", color = PAL$navy, linewidth = 0.6) +
       annotate("text", x = months_to_dl, y = max(df$total_cost) * 1.02,
-               label = "GS1 Sunrise 2027",
+               label = "End of 2027 (model assumption)",
                hjust = ifelse(months_to_dl > 18, 1.05, -0.05),
                vjust = 1, color = PAL$navy, size = 3.6, fontface = "bold") +
       scale_x_continuous(breaks = seq(0, 24, 3),
