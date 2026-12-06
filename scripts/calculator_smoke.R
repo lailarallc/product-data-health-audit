@@ -12,7 +12,7 @@ headline <- c("lead_total", "scale_2x", "scale_3x", "density_val",
 
 run_app <- function(dir) {
   src <- readLines(file.path(dir, "app.R"), warn = FALSE)
-  ids <- unique(sub("output\$", "", regmatches(src, regexpr("output\$[A-Za-z0-9_]+", src))))
+  ids <- unique(sub("^output[$]", "", regmatches(src, regexpr("output[$][A-Za-z0-9_]+", src))))
   res <- list(figures = list(), errors = character())
   testServer(shinyAppDir(dir), {
     session$flushReact()
