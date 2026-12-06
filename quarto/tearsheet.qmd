@@ -164,9 +164,9 @@ cat(eng_watermark_md(eng))
 
 \stat{\$`r ds(stage3_cb)` in projected annual chargebacks (all causes)} at the growth target, if current defect rates hold. Each new SKU and each new retailer adds to the chargeback surface independently. The projection is linear. In practice, defect rates tend to worsen during rapid growth because data entry processes that strain at `r n_skus` SKUs break at `r n_skus * 5`.
 
-## The compliance deadline
+## The compliance transitions
 
-GS1 Sunrise 2027 transitions American retail barcodes to 2D codes built on validated GTINs. FSMA Rule 204 makes accurate GTINs a federal food traceability requirement. `r n_gtin_fail` of `r n_skus` SKUs carry GTINs that fail algorithmic validation today. Both deadlines are already in motion. A company that cannot pass a check digit calculation on its barcodes cannot participate in either transition.
+GS1 US calls Sunrise 2027 "a milestone in the transition to 2D barcodes." A GS1 Digital Link QR code is built on a GTIN. `r n_gtin_fail` of `r n_skus` SKUs carry GTINs that fail algorithmic validation today. A company that cannot pass a check digit calculation on its barcodes cannot build a valid 2D barcode on them.
 
 ## Summary
 
@@ -251,7 +251,7 @@ CHP-DG-007, Trail Mix Premium, is among the ten highest-revenue SKUs in the cata
 - **Days 1–2:** Correct the barcode check digits (UPC and GTIN-14) on the `r n_gtin_fail` failing SKUs (~`r round(hrs_barcode)` hours), then measure and enter the missing case dimensions and weights on the `r n_case_fix` SKUs that lack them (~`r round(hrs_case)` hours). About `r round(total_fix_hours)` hours total — that closes the entire data-defect scope behind the chargebacks and the readiness failures.
 - **Days 3–4:** Implement a check-digit validation gate on every data entry path. The GS1 algorithm is a single modulo operation — block saves when the digit is wrong.
 - **Day 5:** Deploy the Monday Morning Dashboard. Establish a monthly 30-minute data quality review.
-- **Result:** The product master supports GS1 Sunrise 2027 compliance, FSMA Rule 204 traceability, and retailer expansion without compounding data debt.
+- **Result:** The product master supports the GS1 Sunrise 2027 transition and retailer expansion without compounding data debt.
 
 ```{r provenance-footer}
 #| results: asis

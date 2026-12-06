@@ -271,14 +271,12 @@ cat(eng_watermark_md(eng))
 ```
 
 ::: {.bottom-line}
-**Bottom line.** `r client_short` loses **`r ds(data_defect_annual)` a year** in retailer chargebacks traced to product-data defects, with another **`r ds(non_data_annual)`** a year in fulfillment penalties landing on the same SKUs. **`r n_gtin_fail` of `r n_skus` SKUs** carry invalid barcodes and **`r n_sku_fail_all`** fail every retailer's readiness check today — putting **`r ds(rev_defect_skus)`** of trailing-twelve-month revenue at risk as GS1 Sunrise 2027 and FSMA Rule 204 take effect. The data-side fix is **`r round(total_fix_hours)` hours** of data entry. This report shows where the money goes, which SKUs to fix first, and in what order.
+**Bottom line.** `r client_short` loses **`r ds(data_defect_annual)` a year** in retailer chargebacks traced to product-data defects, with another **`r ds(non_data_annual)`** a year in fulfillment penalties landing on the same SKUs. **`r n_gtin_fail` of `r n_skus` SKUs** carry invalid barcodes and **`r n_sku_fail_all`** fail every retailer's readiness check today, putting **`r ds(rev_defect_skus)`** of trailing-twelve-month revenue at risk ahead of GS1 Sunrise 2027. The data-side fix is **`r round(total_fix_hours)` hours** of data entry. This report shows where the money goes, which SKUs to fix first, and in what order.
 :::
 
 # Part 1: The Money
 
-By the end of 2027, every barcode in American retail will change. GS1 Sunrise 2027 transitions the industry from linear barcodes to 2D barcodes built on GS1 Digital Link: a QR code whose foundation is a valid GTIN. Not a GTIN that looks right to a human eye. A GTIN that passes algorithmic validation. `r n_gtin_fail` of `r client_short`'s `r n_skus` SKUs carry GTIN-14s that do not pass. `r n_upc_fail` carry invalid UPC check digits. `r if (n_both_barcode_valid == 0) "Not a single SKU has both a valid GTIN and a valid UPC." else paste0(n_skus - n_both_barcode_valid, " SKUs carry at least one invalid barcode check digit.")` Those SKUs cannot participate in the transition until someone corrects the digits.
-
-Running in parallel, FSMA Rule 204 makes accurate GTINs a federal requirement. FDA food traceability mandates them as the product identifier backbone for tracking food through the supply chain. The barcode that used to be a scanning convenience is becoming the regulatory infrastructure for food safety. This is not a retailer preference. It is law.
+GS1 US calls Sunrise 2027 "a milestone in the transition to 2D barcodes" and says the initiative supports retailers in making sure their point-of-sale systems can read them ([GS1 US, Sunrise 2027](https://www.gs1us.org/industries-and-insights/by-topic/sunrise-2027), checked December 6, 2026). A GS1 Digital Link QR code is built on a GTIN, and the GTIN has to be valid. Not a GTIN that looks right to a human eye. A GTIN that passes algorithmic validation. `r n_gtin_fail` of `r client_short`'s `r n_skus` SKUs carry GTIN-14s that do not pass. `r n_upc_fail` carry invalid UPC check digits. `r if (n_both_barcode_valid == 0) "Not a single SKU has both a valid GTIN and a valid UPC." else paste0(n_skus - n_both_barcode_valid, " SKUs carry at least one invalid barcode check digit.")` Those SKUs cannot participate in the transition until someone corrects the digits.
 
 All figures in this report are computed from `r client_short`'s transaction data covering `r cb_start_date` through `r cb_end_date` — `r n_chargeback_months` months of chargebacks, scan data, and distribution records.
 
@@ -299,9 +297,9 @@ cat(kable(rr_tbl, format = "pipe", align = c("l", "r", "r", "r")), sep = "\n")
 
 These are not projections of what might happen if data quality degrades. They are measurements of the current product master against the current retailer requirements. The data fails now, at `r pct_combo_fail`% of retailer-SKU combinations. The only reason the revenue still flows is that nobody has run the audit yet.
 
-The convergence of widespread retailer readiness failure, GS1 Sunrise, and FSMA 204 is the wall. Each individually would justify fixing the product master. Together, they create a deadline. A company that reaches 2028 with `r n_gtin_fail` invalid GTINs and `r n_upc_fail` invalid UPCs will not have a data quality problem. It will have a market access problem.
+The convergence of widespread retailer readiness failure and GS1 Sunrise is the wall. Each would justify fixing the product master. Together, they create a deadline. A company that reaches 2028 with `r n_gtin_fail` invalid GTINs and `r n_upc_fail` invalid UPCs will not have a data quality problem. It will have a market access problem.
 
-Of the `r ds(annual_cb)` in annual chargebacks, `r ds(data_defect_annual)` traces to dirty data — what it costs when nobody checks. The `r ds(total_ttm_rev)` in at-risk revenue is what it costs when someone does. The GS1 and FSMA transitions are the moment when everyone checks at once.
+Of the `r ds(annual_cb)` in annual chargebacks, `r ds(data_defect_annual)` traces to dirty data — what it costs when nobody checks. The `r ds(total_ttm_rev)` in at-risk revenue is what it costs when someone does. The GS1 Sunrise transition is the moment when everyone checks at once.
 
 ## The `r ds(annual_cb)` you already pay
 
