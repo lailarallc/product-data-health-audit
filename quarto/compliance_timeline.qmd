@@ -91,7 +91,7 @@ Two industry transitions are already underway. Both depend on clean product data
 \datechipteal{NOW (2026)}\\[3pt]
 \tagline{You are here.}
 \collabel{What's happening}
-GS1 Sunrise transition period is active. Retailers are upgrading point-of-sale systems to accept 2D barcodes alongside traditional UPCs. Some retailers, including Walmart, have communicated supplier requirements ahead of the 2027 target. Dual-marking (1D + 2D barcodes on the same package) is the current best practice during transition.
+GS1 Sunrise transition period is active. Retailers are upgrading point-of-sale systems to accept 2D barcodes alongside traditional UPCs. Dual-marking (1D + 2D barcodes on the same package) is the current best practice during transition.
 
 \collabel{What your product master needs today}
 \begin{itemize}
@@ -120,7 +120,7 @@ Your products can still scan via UPC. But retailers that have moved to 2D-first 
 \datechipcoral{JUL 20, 2028 — FSMA Rule 204}\\[3pt]
 \tagline{FDA food traceability compliance deadline.}
 \collabel{What happens}
-All covered entities in the food supply chain must maintain and share Key Data Elements (KDEs) at Critical Tracking Events (CTEs) for foods on the FDA's Food Traceability List. Records must be producible in electronic, sortable format within 24 hours of an FDA request. This deadline was originally January 20, 2026. FDA extended it by 30 months in March 2025 to allow industry-wide coordination.
+All covered entities in the food supply chain must maintain and share Key Data Elements (KDEs) at Critical Tracking Events (CTEs) for foods on the FDA's Food Traceability List. Records must be producible in electronic, sortable format within 24 hours of an FDA request. This deadline was originally January 20, 2026. FDA has proposed a 30-month extension to July 20, 2028, and Congress has directed FDA not to enforce the rule before that date.
 
 \collabel{What this requires from you}
 \begin{itemize}
@@ -178,4 +178,4 @@ cat(kable(chk, format = "latex", booktabs = TRUE, escape = FALSE,
 ```
 
 \vspace{4pt}
-\noindent\textit{\small\color{chtextmuted}\textbf{Source note:} GS1 Sunrise dates from GS1 US (gs1us.org). FSMA 204 dates from FDA (fda.gov). The FSMA 204 compliance date was extended from January 20, 2026 to July 20, 2028 by FDA notice dated March 20, 2025. Requirements are summarized for specialty food manufacturers. Consult the full regulations and your legal counsel for applicability to your specific products and operations.}
+\noindent\textit{\small\color{chtextmuted}\textbf{Source note:} GS1 Sunrise dates from GS1 US (gs1us.org). FSMA 204 dates from FDA (fda.gov). The original FSMA 204 compliance date was January 20, 2026. FDA has proposed moving it to July 20, 2028, and Congress has directed FDA not to enforce the rule before that date (FDA, Food Traceability Rule page, Compliance Date section, \url{https://www.fda.gov/food/food-safety-modernization-act-fsma/fsma-final-rule-requirements-additional-traceability-records-certain-foods}, checked December 6, 2026). Requirements are summarized for specialty food manufacturers. Consult the full regulations and your legal counsel for applicability to your specific products and operations.}
