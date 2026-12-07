@@ -277,28 +277,44 @@ retailer_readiness_summary <- retailer_readiness_long |>
 
 # ---- F6. retailer_pnl: gross rev → trade spend → chargebacks → net --------
 
+# Chargebacks on the P&L use the same 12 months as gross revenue and trade
+# spend. Revenue is the 52 scan weeks ending max_week; the ledger is monthly,
+# so the P&L takes the 12 calendar months ending with max_week's month
+# (Jan to Dec 2025 for the demo). chargeback_total keeps the full-ledger total
+# for reference; nothing on the P&L displays it.
+cb_ttm_end   <- floor_date(max_week, "month")
+cb_ttm_start <- cb_ttm_end %m-% months(11)
+retailer_chargebacks_ttm <- chargebacks |>
+  filter(month_date >= cb_ttm_start, month_date <= cb_ttm_end) |>
+  group_by(retailer) |>
+  summarise(chargeback_ttm       = sum(amount),
+            chargeback_count_ttm = n(), .groups = "drop")
+
+# Dollar components are whole dollars and net_contribution is computed from
+# those rounded parts, so gross - trade - chargebacks = net contribution holds
+# exactly for every row as displayed.
 retailer_pnl <- sku_retailer_revenue |>
   mutate(trade_spend_dollars = ttm_revenue * trade_spend_pct) |>
   group_by(retailer) |>
   summarise(
-    gross_revenue       = sum(ttm_revenue),
-    trade_spend_total   = sum(trade_spend_dollars, na.rm = TRUE),
+    gross_revenue       = round(sum(ttm_revenue)),
+    trade_spend_total   = round(sum(trade_spend_dollars, na.rm = TRUE)),
     revenue_after_trade = gross_revenue - trade_spend_total,
     .groups = "drop") |>
   left_join(retailer_chargebacks, by = "retailer") |>
+  left_join(retailer_chargebacks_ttm, by = "retailer") |>
   mutate(
-    chargeback_total = coalesce(chargeback_total, 0),
-    chargeback_count = coalesce(chargeback_count, 0L),
-    # gross_revenue is trailing-twelve-month; chargeback_total is the full
-    # multi-month total. Annualize chargebacks to the same 12-month basis
-    # so net_contribution and the chargeback %-of-revenue in the P&L are on
-    # one clock. (Mixing a 37-month numerator with 12-month revenue
-    # overstated the chargeback rate ~3x.)
-    chargeback_annual = chargeback_total * 12 / n_chargeback_months,
+    chargeback_total     = coalesce(chargeback_total, 0),
+    chargeback_count     = coalesce(chargeback_count, 0L),
+    chargeback_ttm       = round(coalesce(chargeback_ttm, 0)),
+    chargeback_count_ttm = coalesce(chargeback_count_ttm, 0L),
+    cb_window_start      = cb_ttm_start,
+    cb_window_end        = cb_ttm_end,
+    revenue_window_end   = max_week,
     trade_spend = trade_spend_total,
-    total_chargebacks = chargeback_annual,
-    net_contribution = revenue_after_trade - chargeback_annual,
-    chargeback_pct_of_revenue       = chargeback_annual / gross_revenue,
+    total_chargebacks = chargeback_ttm,
+    net_contribution = revenue_after_trade - chargeback_ttm,
+    chargeback_pct_of_revenue       = chargeback_ttm / gross_revenue,
     trade_spend_pct_of_revenue      = trade_spend_total / gross_revenue,
     net_margin_pct_of_gross_revenue = net_contribution / gross_revenue
   )

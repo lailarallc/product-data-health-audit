@@ -207,7 +207,7 @@ c3_long <- c3_pnl |>
   transmute(retailer,
             "Gross revenue"    = gross_revenue,
             "Trade spend"      = trade_spend_total,
-            "Chargebacks"      = chargeback_total,
+            "Chargebacks"      = chargeback_ttm,
             "Contribution before COGS" = net_contribution) |>
   pivot_longer(-retailer, names_to = "component", values_to = "value") |>
   mutate(component = factor(component,
@@ -226,7 +226,7 @@ p3 <- ggplot(c3_long, aes(x = value, y = fct_rev(retailer))) +
        subtitle = "Each metric on its own scale so all bars are readable",
        x        = NULL,
        y        = NULL,
-       caption  = src_caption("Cinderhaven sales + cost data + chargeback ledger, trailing 12 months")) +
+       caption  = src_caption(pnl_window_caption("Cinderhaven", c3_pnl))) +
   theme_cinderhaven_horizontal() +
   theme(axis.text.x  = element_blank(),
         axis.ticks.x = element_blank(),

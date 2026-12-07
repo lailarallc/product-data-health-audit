@@ -274,7 +274,7 @@ pnl_long <- pnl |>
   transmute(retailer,
             "Gross revenue"    = gross_revenue,
             "Trade spend"      = trade_spend_total,
-            "Chargebacks"      = chargeback_total,
+            "Chargebacks"      = chargeback_ttm,
             "Contribution before COGS" = net_contribution) |>
   pivot_longer(-retailer, names_to = "component", values_to = "value") |>
   mutate(component = factor(component,
@@ -292,7 +292,7 @@ ggplot(pnl_long, aes(x = value, y = fct_rev(retailer), fill = bar_fill)) +
                      expand = expansion(mult = c(0, 0.08))) +
   facet_wrap(~ component, ncol = 1, scales = "free_x") +
   labs(x = NULL, y = NULL,
-       caption = src_caption(paste0(client_short, " sales + cost data + chargeback ledger, trailing 12 months"))) +
+       caption = src_caption(pnl_window_caption(client_short, pnl))) +
   theme_cinderhaven_horizontal() +
   theme(axis.text.y = element_text(size = 11),
         strip.text  = element_text(size = 12, face = "bold",
@@ -311,11 +311,14 @@ pnl_tbl <- retailer_pnl |>
     `Gross revenue`     = gross_revenue,
     `Trade spend`       = trade_spend_total,
     `Trade % of rev`    = trade_spend_pct_of_revenue,
-    `Chargebacks`       = chargeback_total,
+    `Chargebacks`       = chargeback_ttm,
     `Cb % of rev`       = chargeback_pct_of_revenue,
     `Contribution before COGS` = net_contribution,
     `Margin before COGS %` = net_margin_pct_of_gross_revenue
   )
+
+# Whole dollars, so each row reads gross - trade - chargebacks = net exactly.
+whole_dollar <- function(v) paste0("$", formatC(v, big.mark = ",", format = "d"))
 
 reactable(
   pnl_tbl,
@@ -331,17 +334,17 @@ reactable(
   columns = list(
     Retailer = colDef(minWidth = 185, style = list(fontWeight = "600")),
     `Gross revenue`    = colDef(minWidth = 130, align = "right",
-                                cell = function(v) dollar_cell(v)),
+                                cell = function(v) whole_dollar(v)),
     `Trade spend`      = colDef(minWidth = 120, align = "right",
-                                cell = function(v) dollar_cell(v)),
+                                cell = function(v) whole_dollar(v)),
     `Trade % of rev`   = colDef(minWidth = 130, align = "right",
                                 cell = function(v) sprintf("%.1f%%", v * 100)),
     `Chargebacks`      = colDef(minWidth = 120, align = "right",
-                                cell = function(v) dollar_cell(v)),
+                                cell = function(v) whole_dollar(v)),
     `Cb % of rev`      = colDef(minWidth = 110, align = "right",
                                 cell = function(v) sprintf("%.2f%%", v * 100)),
     `Contribution before COGS` = colDef(minWidth = 170, align = "right",
-                                cell = function(v) dollar_cell(v)),
+                                cell = function(v) whole_dollar(v)),
     `Margin before COGS %` = colDef(minWidth = 150, align = "right",
                                 cell = function(v) sprintf("%.1f%%", v * 100),
                                 style = function(v) list(fontWeight = "600"))

@@ -87,6 +87,11 @@ jobs:
           PROJECT_ROOT: ${{ github.workspace }}
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
 
+      - name: Retailer P&L identity test
+        run: Rscript tests/test_retailer_pnl_identity.R
+        env:
+          PROJECT_ROOT: ${{ github.workspace }}
+
       - name: Partner-label gate
         run: |
           sudo apt-get install -y --no-install-recommends poppler-utils
