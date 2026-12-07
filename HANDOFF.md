@@ -649,3 +649,15 @@ The full pipeline builds, all reports render, CI is green, and the site is live 
 **State:** All 5 PRs merged + deployed. internal-data-anonymizer rename on branch (not merged, per Shawn). Root engagement docs updated on disk (not version-controlled). 38-repo board clean.
 
 **Next:** (1) Prompt 6 — split `as_of_date` → `data_as_of`/`report_date`; add `scan_binaries_for_drift.py`; audit possibly-red Wave 2 drift gates (docs/plans, short-ship-cost); regenerate stale artifacts (data-hygiene-auditor "42", datascope README-vs-sample). (2) Sibling sweep: check other repos' `client_mode.py` for the same unused-import/E501 lint pattern. (3) Optionally merge anonymizer rename; prune merged `client-mode-2026-08` remote branches.
+
+## 2026-12-06 — Demo chargeback file loads the full ledger; GTIN prefix moved upstream
+
+**Started from:** Two owner jobs. (1) Move Cinderhaven GTINs from prefix 0614140 to GS1's demonstration prefix 0614141 with dollars, the 12 failing SKUs and the 275 tagged chargebacks unchanged. (2) The demo chargeback file was a 600-row cut that put the five fields at ~95% of dollars against 63.8% on the full ledger.
+
+**Did:** `scripts/make_engagement_fixtures.py` now writes the full ledger (2,873 rows, $446,200.06, 275 tagged, 63.8%); PR #17 merged as `b9e28d9` and deployed (re-ran the render job once after a TinyTeX 403). Golden comparison run by hand on the PR vs main render artifacts: 1,533/1,535 identical, the two HTML diffs are only the Quarto bootstrap CSS hash. Cheat sheet example GTINs moved to 0614141 (data-standards-cheat-sheet #1, `6d4e331`). Generator change opened as cinderhaven-data-platform #7, left open for the R1 session to merge; proof there shows identical chargebacks and defect profile.
+
+**Sibling surfaces:** the 600-row slice — one call site (`cbs_sample`); demo and Northwind fixtures both regenerated from it. GTIN prefix — enumerated every carrier repo; only the generator and cheat sheet changed this session. The rest (item-setup-form-preflight CSVs/JSON, this repo's `raw_tables.rds`, product-master-data-model SQL/Astro, three local SQLite copies, the website's cheat-sheet copy) still carry 0614140 until R1 reseeds and they re-pull.
+
+**State:** Main is clean and deployed. The rendered site never read the slice, so nothing visible changed. Platform PR #7 open, not merged.
+
+**Next:** (1) Shawn removes the 600-row paragraph from the data quality audit post (bundled with the GDSN post fix). (2) After R1 merges platform #7 and reseeds, re-pull `raw_tables.rds` here and re-run the golden comparison. (3) Canon says 10 invalid check digits, data has 12 — recorded in the platform HANDOFF for the platform session.

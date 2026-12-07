@@ -171,3 +171,15 @@ Approaches that didn't work and why, so we don't repeat them.
 - **What happened:** `scripts/calculator_smoke.R` was written through a quoted heredoc via a tool layer and `"output\\$"` arrived as `"output\$"`; R rejected `\$` as an unrecognized escape.
 - **Fix:** Use a character class (`output[$]`) instead of backslash escapes in regexes written through shells.
 - **Tags:** heredoc, escaping, r, regex, ci
+
+
+### 2026-12-06 — Main-branch render failed at "Set up Quarto" with a GitHub 403 on TinyTeX
+- **What happened:** The post-merge render run on main failed fetching TinyTeX (HTTP 403); the same step had passed on the PR minutes earlier.
+- **Why it failed:** Transient GitHub download refusal, not the change.
+- **Fix:** Re-ran the failed job once; it deployed. Check that the failing step is setup, not pipeline, before touching code.
+- **Tags:** ci, quarto, transient, deploy
+
+### 2026-12-06 — `golden_normalize.py` crashed on the Windows console
+- **What happened:** Running the golden normalizer locally raised a UnicodeEncodeError writing to the cp1252 console.
+- **Fix:** Run with `PYTHONIOENCODING=utf-8`.
+- **Tags:** windows, encoding, golden

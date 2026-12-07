@@ -171,3 +171,12 @@ Durable choices with rationale. These should hold across future sessions.
 - **Why:** GS1 US gives the year 2027 and calls it "a milestone in the transition to 2D barcodes"; it gives no day and no "must". The calculator's emergency-premium timing needs a date, and removing it would move figures, so it stays and is labelled a model assumption on the page.
 - **Scope:** index.html, README, report.qmd, tearsheet.qmd, scorecard.qmd, compliance_timeline.qmd, shiny/app.R (timeline plot, interpretation text, cost-of-delay marker).
 - **Do not:** write a Sunrise day, a day countdown, "must", or a claim that FSMA 204 requires GTINs, UPCs or country of origin; 21 CFR Part 1 Subpart S names none of them. Do not drop GS1_SUNRISE from cost_of_delay without a ruling: it moves the calculator's figures.
+
+### 2026-12-06 — Demo fixtures carry the full chargeback ledger, never a row slice
+- **Why:** All 275 field-tagged chargebacks sit in the ledger's first 600 rows, so the old 600-row cut showed the five fields at ~95% of chargeback dollars against 63.8% on the full 2,873 rows ($446,200). A head-slice of an ordered ledger is not a sample (owner, 2026-12-05).
+- **Scope:** `scripts/make_engagement_fixtures.py` and any demo or Northwind fixture drawn from a ledger.
+- **Do not:** cut a fixture with `head`/`[:n]`; if size ever forces a cut, sample at random and label it as a sample on the page.
+
+### 2026-12-06 — The golden test is a manual step, not a CI check
+- **Why:** `render.yml` runs only `test_mod10.R` and the pipeline; nothing compares output to a baseline. The comparison is: download the PR's and main's render artifacts, normalize with `scripts/golden_normalize.py`, diff. Quarto's bootstrap CSS file-name hash differs between renders and is noise.
+- **Do not:** report "the golden test passed in CI" — run the comparison and report its counts.
