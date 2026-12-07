@@ -166,3 +166,8 @@ Durable choices with rationale. These should hold across future sessions.
 - **Kept:** The landing-page and calculator sentence that names two retailers' traceability deadlines. It states their own published rule and carries no Cinderhaven figure. `raw_tables.rds` and everything before the frames are written keep the dataset's own names.
 - **Client builds:** not relabelled. The narrative code now filters on the demo labels, so a client build needs its own partner names wired in, as it already did for the hand-written prose.
 - **Do not:** read `raw_tables.rds` to draw a partner name into a deliverable, or hard-code a real partner name in a chart title, table or sentence that carries a Cinderhaven figure.
+
+### 2026-12-06 — GS1 Sunrise 2027 is stated as GS1 US states it; the calculator's 2027-12-31 is a labelled model assumption (Shawn)
+- **Why:** GS1 US gives the year 2027 and calls it "a milestone in the transition to 2D barcodes"; it gives no day and no "must". The calculator's emergency-premium timing needs a date, and removing it would move figures, so it stays and is labelled a model assumption on the page.
+- **Scope:** index.html, README, report.qmd, tearsheet.qmd, scorecard.qmd, compliance_timeline.qmd, shiny/app.R (timeline plot, interpretation text, cost-of-delay marker).
+- **Do not:** write a Sunrise day, a day countdown, "must", or a claim that FSMA 204 requires GTINs, UPCs or country of origin; 21 CFR Part 1 Subpart S names none of them. Do not drop GS1_SUNRISE from cost_of_delay without a ruling: it moves the calculator's figures.
