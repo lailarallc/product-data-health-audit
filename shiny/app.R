@@ -176,7 +176,7 @@ theme_calc <- function() {
       plot.subtitle      = element_text(color = PAL$text_sec, hjust = 0,
                                          size = 11, margin = margin(b = 6)),
       plot.caption       = element_text(color = PAL$text_sec, hjust = 0,
-                                         size = 9, face = "italic",
+                                         size = 10, face = "italic",
                                          margin = margin(t = 6)),
       plot.title.position = "plot",
       plot.caption.position = "plot",
@@ -454,6 +454,14 @@ ui <- page_navbar(
 
 server <- function(input, output, session) {
 
+  # TRUE when a plot renders narrower than 480px (a phone). ggplot text is
+  # sized in points, not in plot units, so on a narrow plot labels must wrap
+  # or move rather than shrink below the design system's 12px minimum.
+  is_narrow <- function(id) {
+    w <- session$clientData[[paste0("output_", id, "_width")]]
+    !is.null(w) && w < 480
+  }
+
   # Validate a numericInput value: must be a finite scalar within [lo, hi].
   # numericInput returns NA when the user clears the field; that NA must
   # NOT propagate into reactives — we want the prior valid value to hold
@@ -591,6 +599,17 @@ server <- function(input, output, session) {
     wide   <- df[!df$narrow, ]
     narrow_df <- df[df$narrow, ]
 
+    caption <- c(
+      "Chargebacks: what retailers deduct now, a measured figure.",
+      "Stalled launches (modeled estimate): revenue lost while failing SKUs sit in queue.",
+      "Shelf loss (modeled estimate): deauthorizations driven by quality.")
+    # As one line the caption runs off the plot at any width; wrap it to the
+    # plot's width (10pt italic is about 7px a character at res 90).
+    cap_w <- session$clientData$output_composition_plot_width
+    caption <- if (!is.null(cap_w)) {
+      paste(strwrap(caption, width = floor(cap_w / 7)), collapse = "\n")
+    } else paste(caption, collapse = "  ")
+
     ggplot(df, aes(x = value, y = component)) +
       geom_col(fill = PAL$chicago, width = 0.6) +
       { if (nrow(wide)) geom_text(data = wide,
@@ -601,11 +620,7 @@ server <- function(input, output, session) {
             hjust = -0.1, color = PAL$text, fontface = "bold", size = 3.6) } +
       scale_x_continuous(labels = dollar_short,
                          expand = expansion(mult = c(0, 0.08))) +
-      labs(x = NULL, y = NULL,
-           caption = paste0(
-             "Chargebacks: what retailers deduct now — a measured figure.  ",
-             "Stalled launches (modeled estimate): revenue lost while failing SKUs sit in queue.  ",
-             "Shelf loss (modeled estimate): deauthorizations driven by quality.")) +
+      labs(x = NULL, y = NULL, caption = caption) +
       theme_calc() +
       theme(axis.text.y = element_text(color = PAL$text_sec, size = 11),
             axis.ticks = element_blank(),
@@ -640,14 +655,22 @@ server <- function(input, output, session) {
 
     df$direction <- ifelse(df$delta_pct >= 0, "increase", "decrease")
 
+    # On a phone: lever names on two lines, fewer ticks, and more room
+    # beside the bars so the value labels are not cut off.
+    narrow <- is_narrow("sensitivity_plot")
+    if (narrow) levels(df$lever) <- sub(" (", "\n(", levels(df$lever), fixed = TRUE)
+
     ggplot(df, aes(x = delta_pct, y = lever, fill = direction)) +
       geom_col(width = 0.65) +
       geom_text(aes(label = label),
                 hjust = ifelse(df$delta_pct >= 0, -0.05, 1.05),
                 size = 3.6, color = PAL$text) +
       scale_x_continuous(labels = percent_format(accuracy = 1),
-                         expand = expansion(mult = c(0.15, 0.20))) +
+                         breaks = if (narrow) breaks_extended(3) else waiver(),
+                         expand = expansion(mult = if (narrow) c(0.7, 0.6)
+                                                   else c(0.3, 0.2))) +
       scale_fill_manual(values = c("increase" = PAL$tokyo, "decrease" = PAL$hk)) +
+      coord_cartesian(clip = "off") +
       labs(x = "Change in annual cost", y = NULL) +
       theme_calc() +
       theme(panel.grid.major.x = element_line(color = PAL$gridline, linewidth = 0.3),
@@ -693,6 +716,11 @@ server <- function(input, output, session) {
     sunrise_end   <- as.Date("2027-12-31")
     xmin <- TODAY - 60
     xmax <- max(FSMA_204, TODAY) + 90
+    # On a phone the end labels run off both edges: break them onto two
+    # lines and anchor them inward from their points; one tick a year.
+    narrow <- is_narrow("timeline_plot")
+    if (narrow) deadlines$lbl <- sub(" (", "\n(", deadlines$lbl, fixed = TRUE)
+    lbl_hjust <- if (narrow) c(0.2, 0.8) else 0.5
 
     ggplot(deadlines) +
       annotate("rect", xmin = xmin, xmax = xmax,
@@ -705,15 +733,16 @@ server <- function(input, output, session) {
                size = 3.6, fontface = "bold") +
       geom_point(aes(x = x, y = 0.5, color = col), size = 6) +
       geom_text(aes(x = x, y = 0.78, label = lbl, color = col),
+                hjust = lbl_hjust, lineheight = 0.9,
                 size = 3.6, fontface = "bold") +
       scale_color_identity() +
       scale_x_date(limits = c(xmin, xmax),
-                   date_breaks = "6 months",
+                   date_breaks = if (narrow) "1 year" else "6 months",
                    date_labels = "%b %Y",
                    expand = expansion(mult = c(0.02, 0.02))) +
       coord_cartesian(ylim = c(0, 1)) +
       theme_void() +
-      theme(axis.text.x = element_text(color = PAL$text_muted, size = 9,
+      theme(axis.text.x = element_text(color = PAL$text_muted, size = 10,
                                         margin = margin(t = 6)),
             axis.line.x = element_line(color = PAL$text_muted, linewidth = 0.3),
             axis.ticks.x = element_line(color = PAL$text_muted, linewidth = 0.3),
@@ -772,6 +801,12 @@ server <- function(input, output, session) {
   output$cod_curve <- renderPlot({
     df <- cod()
     months_to_dl <- as.numeric(GS1_SUNRISE - TODAY) / 30
+    # On a phone: three-line marker label on the wider side of the line, and
+    # ticks every 6 months so the tick labels do not overlap.
+    narrow <- is_narrow("cod_curve")
+    dl_label <- if (narrow) "End of 2027\n(model\nassumption)" else "End of 2027 (model assumption)"
+    dl_hjust <- if (narrow) ifelse(months_to_dl > 12, 1.05, -0.05)
+                else ifelse(months_to_dl > 18, 1.05, -0.05)
 
     ggplot(df, aes(x = month, y = total_cost)) +
       geom_area(fill = PAL$red, alpha = 0.15) +
@@ -782,10 +817,9 @@ server <- function(input, output, session) {
                y = 0, yend = max(df$total_cost) * 1.02,
                linetype = "dashed", color = PAL$navy, linewidth = 0.6) +
       annotate("text", x = months_to_dl, y = max(df$total_cost) * 1.02,
-               label = "End of 2027 (model assumption)",
-               hjust = ifelse(months_to_dl > 18, 1.05, -0.05),
+               label = dl_label, hjust = dl_hjust, lineheight = 0.9,
                vjust = 1, color = PAL$navy, size = 3.6, fontface = "bold") +
-      scale_x_continuous(breaks = seq(0, 24, 3),
+      scale_x_continuous(breaks = seq(0, 24, if (narrow) 6 else 3),
                          labels = function(x) ifelse(x == 0, "Now",
                                               ifelse(x == 1, "1 mo",
                                                      paste0(x, " mo")))) +
