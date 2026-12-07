@@ -162,7 +162,7 @@ chk <- data.frame(
     "Lot-level tracking operational",
     "2D barcode on packaging",
     "24-hour traceability response capability"),
-  `FSMA 204`    = c("—","—","—","—","—","Required","—",
+  `FSMA 204`    = c("—","—","—","—","—","—","—",
                     "Required","—","Required"),
   Status = rep("$\\square$", 10),
   check.names = FALSE,
@@ -175,4 +175,4 @@ cat(kable(chk, format = "latex", booktabs = TRUE, escape = FALSE,
 ```
 
 \vspace{4pt}
-\noindent\textit{\small\color{chtextmuted}\textbf{Source note:} GS1 Sunrise wording from GS1 US, Sunrise 2027, \url{https://www.gs1us.org/industries-and-insights/by-topic/sunrise-2027}, and 2D Barcodes, \url{https://www.gs1us.org/upcs-barcodes-prefixes/2d-barcodes}, checked December 6, 2026. FSMA 204 dates from FDA (fda.gov). The original FSMA 204 compliance date was January 20, 2026. FDA has proposed moving it to July 20, 2028, and Congress has directed FDA not to enforce the rule before that date (FDA, Food Traceability Rule page, Compliance Date section, \url{https://www.fda.gov/food/food-safety-modernization-act-fsma/fsma-final-rule-requirements-additional-traceability-records-certain-foods}, checked December 6, 2026). Requirements are summarized for specialty food manufacturers. Consult the full regulations and your legal counsel for applicability to your specific products and operations.}
+\noindent\textit{\small\color{chtextmuted}\textbf{Source note:} GS1 Sunrise wording from GS1 US, Sunrise 2027, \url{https://www.gs1us.org/industries-and-insights/by-topic/sunrise-2027}, and 2D Barcodes, \url{https://www.gs1us.org/upcs-barcodes-prefixes/2d-barcodes}, checked December 6, 2026. FSMA 204 dates from FDA (fda.gov). The original FSMA 204 compliance date was January 20, 2026. FDA has proposed moving it to July 20, 2028, and Congress has directed FDA not to enforce the rule before that date (FDA, Food Traceability Rule page, Compliance Date section, \url{https://www.fda.gov/food/food-safety-modernization-act-fsma/fsma-final-rule-requirements-additional-traceability-records-certain-foods}, checked December 6, 2026). FSMA 204 checklist entries from 21 CFR Part 1 Subpart S (eCFR, \url{https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-1/subpart-S}, checked December 6, 2026): traceability lot codes at each Critical Tracking Event, and records available to FDA within 24 hours of a request. Requirements are summarized for specialty food manufacturers. Consult the full regulations and your legal counsel for applicability to your specific products and operations.}
