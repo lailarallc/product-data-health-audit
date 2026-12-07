@@ -276,3 +276,35 @@ blockquote strong {
   min-width: 0 !important;
   overflow: visible !important;
 }
+
+/* ── Narrow screens: wide tables scroll inside the page ───────────────
+   The 1400px container above is centered with a transform, and html/body
+   hide horizontal overflow, so below 1440px its left part sat off-screen
+   with no way to reach it. Below 1440px the container fits the viewport,
+   the table scrolls sideways inside it, and the SKU column stays put. */
+
+@media (max-width: 1439px) {
+  .wide-table-container {
+    width: calc(100vw - 40px);
+    max-width: 1400px;
+    padding: 8px;
+  }
+  .wide-table-container .reactable .rt-table {
+    min-width: 0 !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+  }
+  .wide-table-container .rt-td.col-sku,
+  .wide-table-container .rt-th.col-sku {
+    position: sticky !important;
+    left: 0;
+    z-index: 1;
+  }
+  .wide-table-container .rt-tbody .rt-td.col-sku {
+    background: #ffffff !important;
+    box-shadow: 1px 0 0 #d9d9d9;
+  }
+  .wide-table-container .rt-tbody .rt-tr-striped .rt-td.col-sku {
+    background: #f5f3ee !important;
+  }
+}
