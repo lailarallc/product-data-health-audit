@@ -1,5 +1,15 @@
 # Handoff — Product Data Health Audit
 
+## 2026-12-06 21:30 — /wrap: unsourced claims, retailer names, kit removal (batch rulings)
+
+**Started from:** Shawn's two pasted batches: remove real retailer names and unsourced GS1/FSMA claims (Job 1), then rulings 1 and 2 on PR 18.
+
+**Did:** PR 18 (merged and deployed tonight by Shawn): GS1 Sunrise shown as the year 2027 only, in GS1 US's own words, with links; removed "must", day countdowns, lead-time, dual-marking and "FSMA 204 ready" claims; removed "FSMA Rule 204 makes accurate GTINs a federal requirement" from the report, tearsheet, timeline and scorecard; dropped the timeline checklist's GS1 Sunrise column; the calculator keeps 2027-12-31 internally for the emergency premium, labelled a model assumption. Added the `calculator-smoke` CI job (rocker/shiny image starts, all 18 outputs render, headline figures equal main's: $410k default total). Commit abd61e3 (country of origin is not an FSMA 204 record; cites the eCFR text of 21 CFR Part 1 Subpart S) landed after the merge, so it was cherry-picked to a new branch: PR 19.
+
+**State:** main at 8e93bed has PR 18. PR 19 (`fix/fsma-country-of-origin`) is open, CI green, not merged. Branch `fix/retailer-labels-sources` (worktree removed) is kept until PR 19 merges, since abd61e3 is not on main yet.
+
+**Next:** Merge PR 19 on Shawn's "merge", then delete `fix/retailer-labels-sources`. docs/process/*.md still carry the old FSMA GTIN and Sunrise wording (internal notes, not published; left by choice). Unverified: the shiny UI was rendered only through testServer and an HTTP 200, not looked at in a browser.
+
 ## 2026-08-03 — Client-mode conversion (branch `client-mode-2026-08`, not pushed)
 
 Converting this into the parameterized flagship paid-audit report. **R is not installed

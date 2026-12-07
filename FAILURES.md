@@ -161,3 +161,13 @@ Approaches that didn't work and why, so we don't repeat them.
 - **Fix:** Switched to `git grep` (tracked files only) + a targeted check of gitignored docs — fast, and it exactly matches the drift gate's own scan model (tracked, ≤2 MB, minus excludes).
 - **Tags:** performance, git-grep, blind-spot-scan, scoping
 
+### 2026-12-06 — A follow-up commit pushed to a PR branch after the owner merged it missed main
+- **What happened:** abd61e3 (country of origin) was pushed to `fix/retailer-labels-sources` and CI passed on PR 18, but Shawn had squash-merged PR 18 minutes earlier. The commit never reached main; it needed a cherry-pick to a new branch (PR 19).
+- **Why it failed:** Pushed to the PR branch without checking the PR's state; `gh pr checks` still reports checks on a merged PR, so green CI looked like "on the PR".
+- **Fix:** Before pushing a follow-up to an existing PR, run `gh pr view <n> --json state`; if MERGED, branch from origin/main and open a new PR.
+- **Tags:** git, squash-merge, pr-state, follow-up-commit
+
+### 2026-12-06 — A bash heredoc ate the backslash in an R regex; the first calculator smoke run failed
+- **What happened:** `scripts/calculator_smoke.R` was written through a quoted heredoc via a tool layer and `"output\\$"` arrived as `"output\$"`; R rejected `\$` as an unrecognized escape.
+- **Fix:** Use a character class (`output[$]`) instead of backslash escapes in regexes written through shells.
+- **Tags:** heredoc, escaping, r, regex, ci
