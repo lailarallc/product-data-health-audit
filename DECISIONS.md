@@ -180,3 +180,8 @@ Durable choices with rationale. These should hold across future sessions.
 ### 2026-12-06 — The golden test is a manual step, not a CI check
 - **Why:** `render.yml` runs only `test_mod10.R` and the pipeline; nothing compares output to a baseline. The comparison is: download the PR's and main's render artifacts, normalize with `scripts/golden_normalize.py`, diff. Quarto's bootstrap CSS file-name hash differs between renders and is noise.
 - **Do not:** report "the golden test passed in CI" — run the comparison and report its counts.
+
+### 2026-12-06 - Retailer margin and contribution are labelled "before cost of goods" (Shawn, ruling 3)
+- **Why:** `net_contribution` is gross revenue minus trade spend minus chargebacks; cost of goods is never subtracted. "Net margin" and "net contribution" read as after-COGS figures.
+- **Scope:** every rendered label and sentence: dashboard Tab 2 (notes, bars, table columns), chart 3 facets and title, report retailer section, tearsheet. Labels read "Margin before COGS %" and "Contribution before COGS"; prose says "after trade spend and chargebacks, before cost of goods". No number changes; internal variable names stay.
+- **Do not:** call these figures "net margin", "net contribution" or "profitability" on a page.
