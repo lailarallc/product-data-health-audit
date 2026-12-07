@@ -3,7 +3,7 @@
 #
 #   1. Chargeback Pareto                 (output/charts/01_chargeback_pareto.{rds,png})
 #   2. Time-to-shelf by quality tier     (output/charts/02_time_to_shelf.{rds,png})
-#   3. True net margin by retailer       (output/charts/03_retailer_net_margin.{rds,png})
+#   3. Retailer margin before COGS       (output/charts/03_retailer_net_margin.{rds,png})
 #   4. Fix ROI                            (output/charts/04_fix_roi.{rds,png})
 #
 # Each chart is saved twice: once as a ggplot2 object (.rds) so a downstream
@@ -192,9 +192,9 @@ p2 <- ggplot(tier_summary, aes(mean_days, tier, fill = tier)) +
 
 save_chart(p2, "02_time_to_shelf", h = 5.5)
 
-# ---- 3. True net margin by retailer (small multiples) --------------------
+# ---- 3. Retailer margin before COGS (small multiples) --------------------
 
-cat("\n[3/4] True net margin by retailer (small multiples)\n")
+cat("\n[3/4] Retailer margin before COGS (small multiples)\n")
 
 contracted <- c("National mass retailer", "Natural grocer", "Club retailer")
 
@@ -208,11 +208,11 @@ c3_long <- c3_pnl |>
             "Gross revenue"    = gross_revenue,
             "Trade spend"      = trade_spend_total,
             "Chargebacks"      = chargeback_total,
-            "Net contribution" = net_contribution) |>
+            "Contribution before COGS" = net_contribution) |>
   pivot_longer(-retailer, names_to = "component", values_to = "value") |>
   mutate(component = factor(component,
     levels = c("Gross revenue", "Trade spend",
-               "Chargebacks", "Net contribution")))
+               "Chargebacks", "Contribution before COGS")))
 
 c3_long$label <- fmt_dollar_short(c3_long$value)
 
@@ -222,7 +222,7 @@ p3 <- ggplot(c3_long, aes(x = value, y = fct_rev(retailer))) +
             hjust = -0.05, color = LL_INK, fontface = "bold", size = 3.4) +
   facet_wrap(~ component, ncol = 1, scales = "free_x") +
   scale_x_continuous(expand = expansion(mult = c(0, 0.20))) +
-  labs(title    = wrap_title("The national mass retailer wins on dollars; the natural grocer wins on margin"),
+  labs(title    = wrap_title("The national mass retailer wins on dollars; the natural grocer wins on margin before cost of goods"),
        subtitle = "Each metric on its own scale so all bars are readable",
        x        = NULL,
        y        = NULL,
