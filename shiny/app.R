@@ -176,7 +176,7 @@ theme_calc <- function() {
       plot.subtitle      = element_text(color = PAL$text_sec, hjust = 0,
                                          size = 11, margin = margin(b = 6)),
       plot.caption       = element_text(color = PAL$text_sec, hjust = 0,
-                                         size = 9, face = "italic",
+                                         size = 10, face = "italic",
                                          margin = margin(t = 6)),
       plot.title.position = "plot",
       plot.caption.position = "plot",
@@ -603,11 +603,11 @@ server <- function(input, output, session) {
       "Chargebacks: what retailers deduct now, a measured figure.",
       "Stalled launches (modeled estimate): revenue lost while failing SKUs sit in queue.",
       "Shelf loss (modeled estimate): deauthorizations driven by quality.")
-    # On a phone the one-line caption runs off the plot; wrap it to the width.
-    caption <- if (is_narrow("composition_plot")) {
-      paste(strwrap(caption,
-                    width = floor(session$clientData$output_composition_plot_width / 6.5)),
-            collapse = "\n")
+    # As one line the caption runs off the plot at any width; wrap it to the
+    # plot's width (10pt italic is about 7px a character at res 90).
+    cap_w <- session$clientData$output_composition_plot_width
+    caption <- if (!is.null(cap_w)) {
+      paste(strwrap(caption, width = floor(cap_w / 7)), collapse = "\n")
     } else paste(caption, collapse = "  ")
 
     ggplot(df, aes(x = value, y = component)) +
@@ -668,9 +668,9 @@ server <- function(input, output, session) {
       scale_x_continuous(labels = percent_format(accuracy = 1),
                          breaks = if (narrow) breaks_extended(3) else waiver(),
                          expand = expansion(mult = if (narrow) c(0.7, 0.6)
-                                                   else c(0.15, 0.20))) +
+                                                   else c(0.3, 0.2))) +
       scale_fill_manual(values = c("increase" = PAL$tokyo, "decrease" = PAL$hk)) +
-      coord_cartesian(clip = if (narrow) "off" else "on") +
+      coord_cartesian(clip = "off") +
       labs(x = "Change in annual cost", y = NULL) +
       theme_calc() +
       theme(panel.grid.major.x = element_line(color = PAL$gridline, linewidth = 0.3),
@@ -717,7 +717,7 @@ server <- function(input, output, session) {
     xmin <- TODAY - 60
     xmax <- max(FSMA_204, TODAY) + 90
     # On a phone the end labels run off both edges: break them onto two
-    # lines and anchor them inward from their points.
+    # lines and anchor them inward from their points; one tick a year.
     narrow <- is_narrow("timeline_plot")
     if (narrow) deadlines$lbl <- sub(" (", "\n(", deadlines$lbl, fixed = TRUE)
     lbl_hjust <- if (narrow) c(0.2, 0.8) else 0.5
@@ -737,12 +737,12 @@ server <- function(input, output, session) {
                 size = 3.6, fontface = "bold") +
       scale_color_identity() +
       scale_x_date(limits = c(xmin, xmax),
-                   date_breaks = "6 months",
+                   date_breaks = if (narrow) "1 year" else "6 months",
                    date_labels = "%b %Y",
                    expand = expansion(mult = c(0.02, 0.02))) +
       coord_cartesian(ylim = c(0, 1)) +
       theme_void() +
-      theme(axis.text.x = element_text(color = PAL$text_muted, size = 9,
+      theme(axis.text.x = element_text(color = PAL$text_muted, size = 10,
                                         margin = margin(t = 6)),
             axis.line.x = element_line(color = PAL$text_muted, linewidth = 0.3),
             axis.ticks.x = element_line(color = PAL$text_muted, linewidth = 0.3),
