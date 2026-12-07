@@ -1,5 +1,15 @@
 # Handoff — Product Data Health Audit
 
+## 2026-12-07 16:47 (wrap): Prompt B wording and display fixes
+
+**Started from:** Prompt B, job 5: Data Debt Calculator labels clipped on narrow screens; the monday-morning-report velocity table (built here, quarto/dashboard) was too wide.
+
+**Did:** PR #21 (`pb/narrow-375-dashboard`), merged by the owner: `.wide-table-container` fits the screen below 1440px, tables scroll inside it, SKU column sticky. PR #20 (`pb/narrow-375`): calculator labels wrap, move or thin out under 480px; caption and timeline ticks 10pt (12.5px) at every width (owner ruling); caption wraps and the -11.6% minus sign no longer clips on desktop (owner accepted).
+
+**State:** #21 merged. #20 open, not merged; 7 headline figures equal main; CI client-mode, drift x2, render, smoke pass. Merging #20 redeploys the calculator (owner: fine).
+
+**Next:** Owner merges PR #20. Remove worktrees `product-data-health-audit-pb-375` and `-pb-375-dash` (delete the merged branch).
+
 ## 2026-12-06 21:30 — /wrap: unsourced claims, retailer names, kit removal (batch rulings)
 
 **Started from:** Shawn's two pasted batches: remove real retailer names and unsourced GS1/FSMA claims (Job 1), then rulings 1 and 2 on PR 18.
