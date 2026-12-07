@@ -230,6 +230,14 @@ src_caption <- function(text) {
   paste0("Source: ", text)
 }
 
+# Retailer P&L caption: names the 12 months behind every bar and column.
+pnl_window_caption <- function(client, pnl) {
+  paste0(client, " sales + cost data + chargeback ledger, trailing 12 months: ",
+         "sales weeks to ", format(pnl$revenue_window_end[1], "%d %b %Y"),
+         ", chargebacks ", format(pnl$cb_window_start[1], "%b %Y"),
+         " to ", format(pnl$cb_window_end[1], "%b %Y"))
+}
+
 # ---- product-line / retailer scale shortcuts -------------------------------
 scale_pl_color <- function(...) {
   scale_color_manual(values = product_line_colors, ...)

@@ -527,6 +527,8 @@ cat(kable(margin_tbl, format = "pipe", align = c("l", "r", "r", "r", "r")), sep 
 
 *Methodology note: the product master carries no trade-spend rate for the conventional grocer, so its trade spend is proxied with the Regional Group rate. Its trade-spend and margin figures inherit that assumption. Margin in this table is what is left after trade spend and chargebacks, before cost of goods.*
 
+*Chargebacks in this table are the 12 months `r format(rpnl$cb_window_start[1], "%B %Y")` to `r format(rpnl$cb_window_end[1], "%B %Y")`, the same year as the revenue and trade spend beside them. The annual chargeback figure elsewhere in this report averages all `r n_chargeback_months` months of the ledger.*
+
 `r best_margin_ret$retailer` contributes `r round(100 * best_margin_ret$net_margin_pct_of_gross_revenue)` cents of margin before cost of goods on every dollar of revenue. `r worst_margin_ret$retailer` contributes `r round(100 * worst_margin_ret$net_margin_pct_of_gross_revenue)` cents. The `r round(100 * best_margin_ret$net_margin_pct_of_gross_revenue) - round(100 * worst_margin_ret$net_margin_pct_of_gross_revenue)`-cent gap is almost entirely trade spend.
 
 This table reorders the CEO's priorities. Not away from the national mass retailer. It generates `r ds(wm_pnl$net_contribution)` in contribution after trade spend and chargebacks, before cost of goods. You don't walk away from that. But you stop assuming that its volume equals its profitability when deciding where to invest ops resources, which retailer gets the first call when there's a data issue, and which expansion opportunity gets prioritized.
