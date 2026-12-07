@@ -508,7 +508,7 @@ best_margin_ret <- rpnl |> arrange(desc(net_margin_pct_of_gross_revenue)) |> sli
 worst_margin_ret <- rpnl |> arrange(net_margin_pct_of_gross_revenue) |> slice(1)
 ```
 
-The national mass retailer generates `r ds(wm_gross)` in gross revenue. That's `r wm_pct_of_total`% of the catalog. It is the largest channel by every gross metric. It is not the most profitable.
+The national mass retailer generates `r ds(wm_gross)` in gross revenue. That's `r wm_pct_of_total`% of the catalog. It is the largest channel by every gross metric. It does not keep the most of each dollar after trade spend and chargebacks.
 
 ```{r retailer-margin-table}
 #| results: asis
@@ -518,16 +518,16 @@ margin_tbl <- rpnl |>
             Gross = ds_short(gross_revenue),
             `Trade spend` = paste0(round(100 * trade_spend_pct_of_revenue, 1), "%"),
             Chargebacks = paste0(round(100 * chargeback_pct_of_revenue, 2), "%"),
-            `Net margin` = ifelse(
+            `Margin before COGS` = ifelse(
               retailer == best_margin_ret$retailer,
               paste0("**", round(100 * net_margin_pct_of_gross_revenue, 1), "%**"),
               paste0(round(100 * net_margin_pct_of_gross_revenue, 1), "%")))
 cat(kable(margin_tbl, format = "pipe", align = c("l", "r", "r", "r", "r")), sep = "\n")
 ```
 
-*Methodology note: the product master carries no trade-spend rate for the conventional grocer, so its trade spend is proxied with the Regional Group rate. Its trade-spend and net-margin figures inherit that assumption.*
+*Methodology note: the product master carries no trade-spend rate for the conventional grocer, so its trade spend is proxied with the Regional Group rate. Its trade-spend and margin figures inherit that assumption. Margin in this table is what is left after trade spend and chargebacks, before cost of goods.*
 
-`r best_margin_ret$retailer` contributes `r round(100 * best_margin_ret$net_margin_pct_of_gross_revenue)` cents of margin on every dollar of revenue. `r worst_margin_ret$retailer` contributes `r round(100 * worst_margin_ret$net_margin_pct_of_gross_revenue)` cents. The `r round(100 * best_margin_ret$net_margin_pct_of_gross_revenue) - round(100 * worst_margin_ret$net_margin_pct_of_gross_revenue)`-cent gap is almost entirely trade spend.
+`r best_margin_ret$retailer` contributes `r round(100 * best_margin_ret$net_margin_pct_of_gross_revenue)` cents of margin before cost of goods on every dollar of revenue. `r worst_margin_ret$retailer` contributes `r round(100 * worst_margin_ret$net_margin_pct_of_gross_revenue)` cents. The `r round(100 * best_margin_ret$net_margin_pct_of_gross_revenue) - round(100 * worst_margin_ret$net_margin_pct_of_gross_revenue)`-cent gap is almost entirely trade spend.
 
 This table reorders the CEO's priorities. Not away from the national mass retailer. It generates `r ds(wm_pnl$net_contribution)` in net contribution. You don't walk away from that. But you stop assuming that its volume equals its profitability when deciding where to invest ops resources, which retailer gets the first call when there's a data issue, and which expansion opportunity gets prioritized.
 
@@ -934,7 +934,7 @@ cb_rate_pct <- round(100 * annual_cb / total_ttm_rev, 2)
 
 This audit examines product master data quality and its financial impact through chargebacks, stalled launches, retailer readiness, and shelf loss. It does not cover:
 
-Pricing strategy. The price history and trade spend data are analyzed for their impact on net margin by retailer, but no pricing recommendations are made. Pricing is a commercial decision that requires competitive context this dataset does not contain.
+Pricing strategy. The price history and trade spend data are analyzed for their impact on margin before cost of goods by retailer, but no pricing recommendations are made. Pricing is a commercial decision that requires competitive context this dataset does not contain.
 
 Promotional effectiveness. The promotions data is reported as context. A full promotional effectiveness analysis would require control-store matching, cannibalization modeling, and post-promotion baseline measurement, none of which are in scope.
 

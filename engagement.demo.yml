@@ -57,7 +57,7 @@ rates:
 
 # ── Basis choices (CFO-visible; printed next to the numbers they drive) ───────
 basis:
-  margin: "contribution"        # net margin % = net_contribution / gross_revenue
+  margin: "contribution"        # margin % before COGS = net_contribution / gross_revenue
   scan_basis: "retail"          # scan revenue basis
   window_months: 37             # chargeback observation window (2023-01 .. 2026-01)
   window_label: "Jan 2023 – Jan 2026"
