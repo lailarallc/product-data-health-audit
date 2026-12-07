@@ -55,7 +55,7 @@ dollar_cell <- function(value) {
 
 # ---- computed narrative figures (so dashboard prose can't drift) --------
 
-# Retailer gross-revenue and net-margin ranks across the full roster.
+# Retailer gross-revenue and margin-before-COGS ranks across the full roster.
 rank_tbl <- retailer_pnl |>
   mutate(gross_rank  = rank(-gross_revenue, ties.method = "min"),
          margin_rank = rank(-net_margin_pct_of_gross_revenue, ties.method = "min"))
@@ -243,16 +243,18 @@ reactable(
 
 ## Tab 2: Retailer P&L
 
-> **What this shows:** Gross revenue, trade spend, chargebacks, and net
-> contribution by retailer — four separate bars per retailer so every
-> number is readable.
+> **What this shows:** Gross revenue, trade spend, chargebacks, and
+> contribution before cost of goods (COGS) by retailer. Four separate bars
+> per retailer so every number is readable.
 >
-> **How to read it:** Gross revenue and net contribution are the bookends.
+> **How to read it:** Gross revenue and contribution before COGS are the bookends.
 > Trade spend and chargebacks are the two things subtracted in between.
+> Cost of goods is not subtracted.
 >
-> **What to look for:** The gap between gross revenue rank and net margin
-> rank. The national mass retailer is #`r rrank("National mass retailer", "gross_rank")` in gross dollars and #`r rrank("National mass retailer", "margin_rank")` in net margin percentage.
-> The natural grocer is #`r rrank("Natural grocer", "gross_rank")` in gross dollars and #`r rrank("Natural grocer", "margin_rank")` in net margin. Chargebacks are
+> **What to look for:** The gap between gross revenue rank and margin
+> rank. Margin here is what is left after trade spend and chargebacks,
+> before cost of goods. The national mass retailer is #`r rrank("National mass retailer", "gross_rank")` in gross dollars and #`r rrank("National mass retailer", "margin_rank")` in margin before cost of goods.
+> The natural grocer is #`r rrank("Natural grocer", "gross_rank")` in gross dollars and #`r rrank("Natural grocer", "margin_rank")` in margin before cost of goods. Chargebacks are
 > the only margin component in this chart that is entirely within
 > `r client_short`'s operational control.
 
@@ -273,10 +275,10 @@ pnl_long <- pnl |>
             "Gross revenue"    = gross_revenue,
             "Trade spend"      = trade_spend_total,
             "Chargebacks"      = chargeback_total,
-            "Net contribution" = net_contribution) |>
+            "Contribution before COGS" = net_contribution) |>
   pivot_longer(-retailer, names_to = "component", values_to = "value") |>
   mutate(component = factor(component,
-    levels = c("Gross revenue", "Trade spend", "Chargebacks", "Net contribution")))
+    levels = c("Gross revenue", "Trade spend", "Chargebacks", "Contribution before COGS")))
 
 pnl_long$bar_fill <- ifelse(pnl_long$component == "Chargebacks", "#b82d4a", "#1f2e7a")
 pnl_long$label <- dollar_short(pnl_long$value)
@@ -311,8 +313,8 @@ pnl_tbl <- retailer_pnl |>
     `Trade % of rev`    = trade_spend_pct_of_revenue,
     `Chargebacks`       = chargeback_total,
     `Cb % of rev`       = chargeback_pct_of_revenue,
-    `Net contribution`  = net_contribution,
-    `Net margin %`      = net_margin_pct_of_gross_revenue
+    `Contribution before COGS` = net_contribution,
+    `Margin before COGS %` = net_margin_pct_of_gross_revenue
   )
 
 reactable(
@@ -338,9 +340,9 @@ reactable(
                                 cell = function(v) dollar_cell(v)),
     `Cb % of rev`      = colDef(minWidth = 110, align = "right",
                                 cell = function(v) sprintf("%.2f%%", v * 100)),
-    `Net contribution` = colDef(minWidth = 140, align = "right",
+    `Contribution before COGS` = colDef(minWidth = 170, align = "right",
                                 cell = function(v) dollar_cell(v)),
-    `Net margin %`     = colDef(minWidth = 120, align = "right",
+    `Margin before COGS %` = colDef(minWidth = 150, align = "right",
                                 cell = function(v) sprintf("%.1f%%", v * 100),
                                 style = function(v) list(fontWeight = "600"))
   ),
