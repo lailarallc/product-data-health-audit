@@ -208,11 +208,11 @@ c3_long <- c3_pnl |>
             "Gross revenue"    = gross_revenue,
             "Trade spend"      = trade_spend_total,
             "Chargebacks"      = chargeback_total,
-            "Net contribution" = net_contribution) |>
+            "Contribution before COGS" = net_contribution) |>
   pivot_longer(-retailer, names_to = "component", values_to = "value") |>
   mutate(component = factor(component,
     levels = c("Gross revenue", "Trade spend",
-               "Chargebacks", "Net contribution")))
+               "Chargebacks", "Contribution before COGS")))
 
 c3_long$label <- fmt_dollar_short(c3_long$value)
 

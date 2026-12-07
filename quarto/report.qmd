@@ -529,7 +529,7 @@ cat(kable(margin_tbl, format = "pipe", align = c("l", "r", "r", "r", "r")), sep 
 
 `r best_margin_ret$retailer` contributes `r round(100 * best_margin_ret$net_margin_pct_of_gross_revenue)` cents of margin before cost of goods on every dollar of revenue. `r worst_margin_ret$retailer` contributes `r round(100 * worst_margin_ret$net_margin_pct_of_gross_revenue)` cents. The `r round(100 * best_margin_ret$net_margin_pct_of_gross_revenue) - round(100 * worst_margin_ret$net_margin_pct_of_gross_revenue)`-cent gap is almost entirely trade spend.
 
-This table reorders the CEO's priorities. Not away from the national mass retailer. It generates `r ds(wm_pnl$net_contribution)` in net contribution. You don't walk away from that. But you stop assuming that its volume equals its profitability when deciding where to invest ops resources, which retailer gets the first call when there's a data issue, and which expansion opportunity gets prioritized.
+This table reorders the CEO's priorities. Not away from the national mass retailer. It generates `r ds(wm_pnl$net_contribution)` in contribution after trade spend and chargebacks, before cost of goods. You don't walk away from that. But you stop assuming that its volume equals its profitability when deciding where to invest ops resources, which retailer gets the first call when there's a data issue, and which expansion opportunity gets prioritized.
 
 The chargeback column reveals something else. The rates are small at every retailer. Data-linked chargebacks are the margin lever with the lowest cost to act on. Trade spend is negotiated once a year. Logistics chargebacks require operational changes. Barcode corrections require a product master update.
 
