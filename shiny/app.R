@@ -231,6 +231,14 @@ ui <- page_navbar(
   theme = theme_bs,
   lang = "en",
   navbar_options = navbar_options(bg = PAL$canvas, underline = TRUE),
+  footer = tags$footer(
+    class = "form-text",
+    style = "text-align:center; padding:16px 12px 24px;",
+    "Built by ",
+    tags$a(href = "https://lailarallc.com", target = "_blank",
+           rel = "noopener", "Lailara LLC"),
+    ": data hygiene and process hygiene."
+  ),
   header = tags$header(
     # Open Graph / Twitter card metadata. tags$head() is hoisted by
     # htmltools into the server-rendered <head> so crawlers see it.
