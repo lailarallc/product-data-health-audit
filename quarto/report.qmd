@@ -948,7 +948,7 @@ Competitor analysis. The deauthorization and velocity data show where `r client_
 
 ## What changes with real data
 
-The synthetic dataset was designed to mimic the structure and distribution of real retail product data. The defect patterns are drawn from observed patterns in real engagements. But synthetic data constrains what the analysis can show. Four things change when the same methodology runs against a real product master.
+The synthetic dataset was designed to mimic the structure and distribution of real retail product data. The defect patterns are the kinds that retailer item-setup rules check for. But synthetic data constrains what the analysis can show. Four things change when the same methodology runs against a real product master.
 
 First, the chargeback-to-defect linkage becomes mechanical rather than inferred. In this audit, the linkage is directional: a SKU has an invalid GTIN and generates GTIN-related chargebacks, so the two are connected. In a real engagement, the retailer's chargeback detail report names the specific field that failed. The inference becomes a join. The confidence interval disappears.
 
@@ -985,7 +985,7 @@ Key design decisions in the synthetic data:
 
 GTIN-14 check digits fail validation on `r n_gtin_fail` of `r n_skus` SKUs. UPC check digits fail on the same `r n_upc_fail`. The remaining `r n_skus - n_gtin_fail` have both valid barcodes. The barcode defect rate is higher than typical real-world rates (where 10–20% is common), which concentrates the narrative on a single defect type. In a real engagement, defect patterns would be more varied.
 
-Chargeback concentrations follow a Pareto distribution seeded from observed patterns in real engagements. The generator assigns chargebacks only to SKU/retailer pairs with active distribution authorizations, with lognormal variance in event amounts.
+Chargeback concentrations follow a Pareto distribution, a modelling choice. The generator assigns chargebacks only to SKU/retailer pairs with active distribution authorizations, with lognormal variance in event amounts.
 
 Non-barcode data fields are largely complete: brand owner is present catalog-wide and country of origin has `r n_ctry_fix` gap. Case measurements — dimensions or weight — are missing for `r n_case_fix` of `r n_skus` SKUs, providing a non-barcode defect category for analysis. With barcode validity counted, data quality scores range from `r dq_min` to 100, enabling basic quality-tier comparison — though a real engagement with more varied defect types would support richer differential analysis.
 

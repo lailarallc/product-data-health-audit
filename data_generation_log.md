@@ -70,7 +70,7 @@ The Cinderhaven product master database contains 9 tables: product_master (50 ro
 
 **What was done:** Assigned chargebacks only to SKU/retailer pairs with active distribution authorizations, weighted by data quality score (lower quality = more chargebacks), with lognormal variance in event dollar amounts.
 
-**Real-world basis:** Chargebacks can only be issued against products that are actually in distribution at a retailer. The weighting by data quality score ensures that the synthetic chargebacks correlate with data defects, which is the pattern observed in real engagements: SKUs with more data defects generate more compliance penalties. The lognormal variance in dollar amounts reflects the fact that real chargeback amounts vary based on the specific retailer, the type of defect, and the volume of product involved.
+**Real-world basis:** Chargebacks can only be issued against products that are actually in distribution at a retailer. The weighting by data quality score ensures that the synthetic chargebacks correlate with data defects, which is the pattern the model assumes: SKUs with more data defects generate more compliance penalties. The lognormal variance in dollar amounts reflects the fact that real chargeback amounts vary based on the specific retailer, the type of defect, and the volume of product involved.
 
 ### Time-to-shelf quality-dependent lag
 
