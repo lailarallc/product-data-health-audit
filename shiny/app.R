@@ -234,10 +234,10 @@ ui <- page_navbar(
   footer = tags$footer(
     class = "form-text",
     style = "text-align:center; padding:16px 12px 24px;",
-    "Built by ",
-    tags$a(href = "https://lailarallc.com", target = "_blank",
-           rel = "noopener", "Lailara LLC"),
-    ": data hygiene and process hygiene."
+    HTML(paste0(
+      'Built by <a href="https://lailarallc.com" target="_blank" ',
+      'rel="noopener">Lailara LLC</a>: data hygiene and process hygiene.'
+    ))
   ),
   header = tags$header(
     # Open Graph / Twitter card metadata. tags$head() is hoisted by
