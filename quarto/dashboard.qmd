@@ -380,7 +380,7 @@ reactable(
 > cleanup agenda. Use the effort column to fill a Tuesday afternoon. Start
 > with the `r n_qw` highest-return fixes at the top of the savings-per-hour
 > column. Together they take about `r round(qw_hours, 1)` hours and recover
-> roughly `r dollar_cell(qw_min)`–`r dollar_cell(qw_max)` per fix-hour.
+> roughly `r dollar_cell(qw_min)`-`r dollar_cell(qw_max)` per fix-hour.
 
 ::: {.wide-table-container}
 

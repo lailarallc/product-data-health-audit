@@ -92,8 +92,8 @@ debt_density <- function(N, C, A) {
 density_band <- function(d) {
   if (is.na(d))         list(label = "—",         color = PAL$text_sec,  bg = PAL$surface,  body = "Set inputs to see your density score.")
   else if (d <  1000)   list(label = "Healthy",   color = "#0c6552",     bg = "#e4f5f0",    body = "Below $1,000 per $1M of revenue. The data is clean enough that defects don't show up in chargeback dollars.")
-  else if (d <  3000)   list(label = "Typical",   color = PAL$chicago,   bg = "#e8eaf4",    body = "$1,000–$3,000 per $1M is typical for specialty food and CPG without a managed product data process.")
-  else if (d <  5000)   list(label = "Elevated",  color = PAL$red,       bg = "#fce8e7",    body = "$3,000–$5,000 per $1M means defects are concentrated in the SKUs that move volume.")
+  else if (d <  3000)   list(label = "Typical",   color = PAL$chicago,   bg = "#e8eaf4",    body = "$1,000-$3,000 per $1M is typical for specialty food and CPG without a managed product data process.")
+  else if (d <  5000)   list(label = "Elevated",  color = PAL$red,       bg = "#fce8e7",    body = "$3,000-$5,000 per $1M means defects are concentrated in the SKUs that move volume.")
   else                  list(label = "Serious",   color = PAL$red,       bg = "#fce8e7",    body = "Above $5,000 per $1M. The catalog is paying chargebacks at a rate that materially affects net margin.")
 }
 
@@ -782,7 +782,7 @@ server <- function(input, output, session) {
       " in annual data-debt cost. That breaks into ",
       dollar_short(cc$chargebacks), " in chargebacks (a measured figure), plus modeled exposure of ",
       dollar_short(cc$stalled), " in stalled-launch revenue loss and ",
-      dollar_short(cc$shelf), " in shelf loss from deauthorizations — the latter two are illustrative estimates, not case-study figures. ",
+      dollar_short(cc$shelf), " in shelf loss from deauthorizations. The latter two are illustrative estimates, not case-study figures. ",
       "The chargeback density of ", tags$b(density_fmt, " per $1M"),
       " sits in the ", tags$b(style = paste0("color:", band$color), band$label),
       " band. A pass rate of ", tags$b(sprintf("%.0f%%", v$P * 100)),

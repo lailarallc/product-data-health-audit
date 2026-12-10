@@ -271,9 +271,9 @@ dim_hours  <- sum((sku_master_full$missing_case_dims |
                    !sku_master_full$weight_plausible)   * 15, na.rm = TRUE) / 60
 
 fix_roi <- tibble(
-  action = c(sprintf("Fix invalid barcodes — %d SKUs", n_barcode_skus),
-             sprintf("Complete missing product data — %d SKUs", n_proddata_skus),
-             sprintf("Reconcile case dimensions — %d SKUs", n_dim_skus)),
+  action = c(sprintf("Fix invalid barcodes: %d SKUs", n_barcode_skus),
+             sprintf("Complete missing product data: %d SKUs", n_proddata_skus),
+             sprintf("Reconcile case dimensions: %d SKUs", n_dim_skus)),
   hours  = c(round(barcode_hours, 1),
              round(proddata_hours, 1),
              round(dim_hours, 1)),

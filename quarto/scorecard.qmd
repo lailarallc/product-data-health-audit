@@ -76,7 +76,7 @@ execute:
 \vspace{2pt}
 
 \noindent\begin{minipage}[t]{0.49\textwidth}
-\dimhead{1. GTIN validity}{0–15}
+\dimhead{1. GTIN validity}{0-15}
 \whatmeas{What it measures: Do your barcodes pass algorithmic validation?}
 \footnotesize\begin{tabular}{@{}r@{\hspace{0.7em}}p{0.83\linewidth}@{}}
 \rowcolor{chbgpaler} 0 & Don't know, or have never checked \\
@@ -87,12 +87,12 @@ execute:
 \whymatters{An invalid GTIN triggers automated chargebacks at every retailer, every month, until it's fixed. It also breaks any 2D barcode built on that GTIN. This is the single highest-leverage data quality dimension.}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.49\textwidth}
-\dimhead{2. Required field completeness}{0–15}
+\dimhead{2. Required field completeness}{0-15}
 \whatmeas{What it measures: Are the fields retailers require actually populated?}
 \footnotesize\begin{tabular}{@{}r@{\hspace{0.7em}}p{0.83\linewidth}@{}}
 \rowcolor{chbgpaler} 0 & Don't know which fields each retailer requires \\
                      5 & Know the requirements, fewer than 50\% of SKUs pass \\
-\rowcolor{chbgpaler} 10 & 50–80\% of SKUs pass all required fields \\
+\rowcolor{chbgpaler} 10 & 50-80\% of SKUs pass all required fields \\
                     15 & More than 80\% of SKUs pass all retailer required-field checks \\
 \end{tabular}
 \whymatters{A SKU that fails a required-field check cannot be onboarded, reauthorized, or expanded at that retailer. The fields are usually simple: brand owner, country of origin, case dimensions, case weight. The gap between failing and passing is typically one to three fields per SKU.}
@@ -101,18 +101,18 @@ execute:
 \vspace{4pt}
 
 \noindent\begin{minipage}[t]{0.49\textwidth}
-\dimhead{3. Case dimensions and weights}{0–15}
+\dimhead{3. Case dimensions and weights}{0-15}
 \whatmeas{What it measures: Are physical product specifications populated and plausible?}
 \footnotesize\begin{tabular}{@{}r@{\hspace{0.7em}}p{0.83\linewidth}@{}}
 \rowcolor{chbgpaler} 0 & More than 30\% of SKUs have blank or implausible case dimensions \\
-                     5 & 10–30\% have gaps \\
+                     5 & 10-30\% have gaps \\
 \rowcolor{chbgpaler} 10 & Fewer than 10\% have gaps \\
                     15 & All SKUs have populated, verified case dimensions and weights \\
 \end{tabular}
 \whymatters{Blank or wrong case dimensions cause warehouse receiving errors, chargeback penalties for dimension mismatches, and delays in distribution center slot assignment. These are physical measurements that require someone to measure the actual product. They cannot be guessed or defaulted.}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.49\textwidth}
-\dimhead{4. Data pool registration (OneWorldSync / 1WorldSync)}{0–10}
+\dimhead{4. Data pool registration (OneWorldSync / 1WorldSync)}{0-10}
 \whatmeas{What it measures: Are your products registered and complete in a GS1-certified data pool?}
 \footnotesize\begin{tabular}{@{}r@{\hspace{0.7em}}p{0.83\linewidth}@{}}
 \rowcolor{chbgpaler} 0 & No data pool registration, or don't know \\
@@ -126,7 +126,7 @@ execute:
 \vspace{4pt}
 
 \noindent\begin{minipage}[t]{0.49\textwidth}
-\dimhead{5. Data entry governance}{0–10}
+\dimhead{5. Data entry governance}{0-10}
 \whatmeas{What it measures: Is there a gate between data entry and the live product master?}
 \footnotesize\begin{tabular}{@{}r@{\hspace{0.7em}}p{0.83\linewidth}@{}}
 \rowcolor{chbgpaler} 0 & Anyone can enter or edit product records with no validation \\
@@ -137,7 +137,7 @@ execute:
 \whymatters{Every product data problem starts at the moment of entry. If there is no check between ``someone typed this'' and ``retailers are ordering against it,'' every defect becomes a chargeback, a stalled launch, or a deauthorization. The cost of an intake checklist is five minutes per SKU. The cost of skipping it is months of accumulated penalties that nobody traces back to the entry.}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.49\textwidth}
-\dimhead{6. Chargeback traceability}{0–10}
+\dimhead{6. Chargeback traceability}{0-10}
 \whatmeas{What it measures: Can you trace a chargeback to the specific field in the product master that caused it?}
 \footnotesize\begin{tabular}{@{}r@{\hspace{0.7em}}p{0.83\linewidth}@{}}
 \rowcolor{chbgpaler} 0 & Chargebacks are not tracked, or are tracked only as a total dollar amount \\
@@ -151,7 +151,7 @@ execute:
 \vspace{4pt}
 
 \noindent\begin{minipage}[t]{0.49\textwidth}
-\dimhead{7. Velocity and performance monitoring}{0–10}
+\dimhead{7. Velocity and performance monitoring}{0-10}
 \whatmeas{What it measures: Do you have a reliable, consistent view of product performance across retailers?}
 \footnotesize\begin{tabular}{@{}r@{\hspace{0.7em}}p{0.83\linewidth}@{}}
 \rowcolor{chbgpaler} 0 & No velocity reporting, or reports are built manually from retailer exports \\
@@ -162,7 +162,7 @@ execute:
 \whymatters{A velocity report built from four different retailer CSVs with four different column headers and four different store count definitions is not a report. It is a reconciliation exercise. The time spent reconciling is time not spent acting on what the data says.}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.49\textwidth}
-\dimhead{8. Regulatory readiness}{0–15}
+\dimhead{8. Regulatory readiness}{0-15}
 \whatmeas{What it measures: Are you prepared for GS1 Sunrise 2027 and FSMA Rule 204?}
 \footnotesize\begin{tabular}{@{}r@{\hspace{0.7em}}p{0.83\linewidth}@{}}
 \rowcolor{chbgpaler} 0 & Have not assessed readiness for either transition \\
@@ -183,7 +183,7 @@ execute:
 #| results: asis
 library(knitr)
 interp <- data.frame(
-  `Total score` = c("80–100", "60–79", "40–59", "Below 40"),
+  `Total score` = c("80-100", "60-79", "40-59", "Below 40"),
   `What it means` = c(
     "Strong. Your product master supports current operations and upcoming transitions. Focus on maintaining governance and monitoring for drift.",
     "Adequate with gaps. You likely have specific dimensions pulling the score down. Identify them and prioritize. The fixes are usually bounded and specific.",
