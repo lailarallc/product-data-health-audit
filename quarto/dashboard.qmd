@@ -441,7 +441,7 @@ reactable(
     `Est. fix hours` = colDef(
       minWidth = 105, align = "right",
       cell  = function(v) {
-        if (is.na(v) || v == 0) "n/a" else sprintf("%.2f", v)
+        if (is.na(v)) "n/a" else sprintf("%.2f", v)
       }
     ),
     `$ saved / hour` = colDef(
