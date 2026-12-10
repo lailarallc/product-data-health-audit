@@ -308,3 +308,36 @@ blockquote strong {
     background: #f5f3ee !important;
   }
 }
+
+/* ── Velocity table: design-system type size, fits the page at desktop ──
+   The velocity table's ten columns add up to 1345px of minimum width, wider
+   than the container at 1280px, so % change and DQ flag sat off the right
+   edge behind an inner scrollbar, in 11px type. Tables use 13px body and
+   header text (design system, Tables). From 1200px up the columns shrink
+   to fit the container and long text wraps; below 1200px the table keeps
+   its widths and scrolls inside its own wrapper (rule above), so the page
+   itself never scrolls sideways. */
+
+#velocity-table .rt-thead .rt-th,
+#velocity-table .rt-tbody .rt-td,
+#velocity-table .rt-th-inner,
+#velocity-table .rt-td-inner {
+  font-size: 13px !important;
+}
+
+@media (min-width: 1200px) {
+  #velocity-table .rt-thead,
+  #velocity-table .rt-tbody,
+  #velocity-table .rt-tr {
+    min-width: 0 !important;
+  }
+  #velocity-table .rt-thead .rt-th:not(.col-sku),
+  #velocity-table .rt-tbody .rt-td:not(.col-sku) {
+    flex-shrink: 1 !important;
+    min-width: 0 !important;
+    white-space: normal !important;
+  }
+  .wide-table-container #velocity-table .rt-table {
+    overflow-x: visible !important;
+  }
+}
