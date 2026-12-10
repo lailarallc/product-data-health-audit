@@ -607,7 +607,7 @@ fix_tbl <- dplyr::bind_rows(
                    `Fix action` = action,
                    SKUs = as.character(skus),
                    Time = sprintf("%.1f hrs", hrs),
-                   `Annual savings` = "—"),
+                   `Annual savings` = "n/a"),
   tibble::tibble(
     `Fix action` = "**Total**",
     SKUs = paste0("**", n_fix_unique, " unique**"),
@@ -720,7 +720,7 @@ ramp_teal  <- function(x) {
 }
 
 dollar_cell <- function(value) {
-  if (is.na(value)) return("—")
+  if (is.na(value)) return("n/a")
   if (abs(value) >= 1e6) sprintf("$%.2fM", value / 1e6)
   else if (abs(value) >= 1e3) sprintf("$%.0fk", value / 1e3)
   else paste0("$", formatC(round(value), big.mark = ",", format = "d"))
@@ -764,13 +764,13 @@ reactable(
     `Est. fix hours` = colDef(
       align = "right",
       cell  = function(value) {
-        if (is.na(value) || value == 0) "—" else sprintf("%.2f", value)
+        if (is.na(value) || value == 0) "n/a" else sprintf("%.2f", value)
       }
     ),
     `$ saved / hour` = colDef(
       align = "right",
       cell  = function(value) {
-        if (is.na(value)) return("—")
+        if (is.na(value)) return("n/a")
         if (value >= 1e3) sprintf("$%.1fk/hr", value / 1e3)
         else paste0("$", formatC(round(value), big.mark = ","), "/hr")
       },

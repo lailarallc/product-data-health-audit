@@ -162,8 +162,8 @@ chk <- data.frame(
     "Lot-level tracking operational",
     "2D barcode on packaging",
     "24-hour traceability response capability"),
-  `FSMA 204`    = c("—","—","—","—","—","—","—",
-                    "Required","—","Required"),
+  `FSMA 204`    = c("n/a","n/a","n/a","n/a","n/a","n/a","n/a",
+                    "Required","n/a","Required"),
   Status = rep("$\\square$", 10),
   check.names = FALSE,
   stringsAsFactors = FALSE)

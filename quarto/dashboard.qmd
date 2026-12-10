@@ -46,7 +46,7 @@ retailer_pnl    <- read_p("retailer_pnl")
 dollar_short <- fmt_dollar_short
 
 dollar_cell <- function(value) {
-  if (is.na(value)) return("—")
+  if (is.na(value)) return("n/a")
   if (abs(value) >= 1e6) sprintf("$%.2fM", value / 1e6)
   else if (abs(value) >= 1e3) sprintf("$%.0fk", value / 1e3)
   else paste0("$", formatC(round(value), big.mark = ",", format = "d"))
@@ -200,7 +200,7 @@ reactable(
     `% change` = colDef(
       minWidth = 110, align = "right",
       cell = function(value) {
-        if (is.na(value)) return("—")
+        if (is.na(value)) return("n/a")
         sprintf("%+.0f%%", value * 100)
       },
       style = function(value) {
@@ -441,13 +441,13 @@ reactable(
     `Est. fix hours` = colDef(
       minWidth = 105, align = "right",
       cell  = function(v) {
-        if (is.na(v) || v == 0) "—" else sprintf("%.2f", v)
+        if (is.na(v) || v == 0) "n/a" else sprintf("%.2f", v)
       }
     ),
     `$ saved / hour` = colDef(
       minWidth = 100, align = "right",
       cell  = function(v) {
-        if (is.na(v)) return("—")
+        if (is.na(v)) return("n/a")
         if (v >= 1e3) sprintf("$%.1fk/hr", v / 1e3)
         else paste0("$", formatC(round(v), big.mark = ","), "/hr")
       }

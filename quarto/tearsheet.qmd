@@ -193,18 +193,18 @@ The defining feature of this problem is the asymmetry between cost and fix. Corr
 #| results: asis
 
 fmt_dollar <- function(v) {
-  ifelse(is.na(v), "—",
+  ifelse(is.na(v), "n/a",
    ifelse(v >= 1000,
           paste0("\\$", formatC(round(v), big.mark = ",", format = "d")),
           paste0("\\$", formatC(round(v), big.mark = ",", format = "d"))))
 }
 fmt_per_hr <- function(v) {
-  ifelse(is.na(v), "—",
+  ifelse(is.na(v), "n/a",
          paste0("\\$", formatC(round(v), big.mark = ",", format = "d"), "/hr"))
 }
 fmt_minutes <- function(hr) {
   m <- round(hr * 60)
-  ifelse(is.na(m) | m == 0, "—", paste0(m, " min"))
+  ifelse(is.na(m) | m == 0, "n/a", paste0(m, " min"))
 }
 # Escape LaTeX special chars in product names (we keep escape=FALSE on
 # kable so our pre-formatted dollar strings render correctly).
