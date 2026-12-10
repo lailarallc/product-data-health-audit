@@ -117,7 +117,7 @@ GS1 US calls Sunrise 2027 ``a milestone in the transition to 2D barcodes'' and s
 GS1 US says ``the UPC barcode isn't going away.'' A 2D barcode built on an invalid GTIN carries the same error.
 \end{minipage}\hfill
 \begin{minipage}[t]{0.34\textwidth}
-\datechipcoral{JUL 20, 2028 — FSMA Rule 204}\\[3pt]
+\datechipcoral{JUL 20, 2028: FSMA Rule 204}\\[3pt]
 \tagline{FDA food traceability compliance deadline.}
 \collabel{What happens}
 All covered entities in the food supply chain must maintain and share Key Data Elements (KDEs) at Critical Tracking Events (CTEs) for foods on the FDA's Food Traceability List. Records must be producible in electronic, sortable format within 24 hours of an FDA request. This deadline was originally January 20, 2026. FDA has proposed a 30-month extension to July 20, 2028, and Congress has directed FDA not to enforce the rule before that date.
@@ -136,7 +136,7 @@ Any entity that manufactures, processes, packs, or holds foods on the FDA's Food
 Non-compliance with a federal regulation. FDA enforcement actions.
 \end{minipage}\hfill
 \begin{minipage}[t]{0.16\textwidth}
-\datechip{2028–2029 — Post-compliance}\\[3pt]
+\datechip{2028-2029: Post-compliance}\\[3pt]
 \tagline{The new baseline.}
 \collabel{What's true after both transitions}
 Product data quality is no longer optional infrastructure. It is the foundation for barcode scanning, food traceability, and retailer compliance.
@@ -144,7 +144,7 @@ Product data quality is no longer optional infrastructure. It is the foundation 
 
 \vspace{6pt}
 
-\noindent{\color{chnavy}\bfseries Prerequisites checklist — before either deadline, your product master must have:}
+\noindent{\color{chnavy}\bfseries Prerequisites checklist: before either deadline, your product master must have:}
 
 ```{r}
 #| results: asis
@@ -162,8 +162,8 @@ chk <- data.frame(
     "Lot-level tracking operational",
     "2D barcode on packaging",
     "24-hour traceability response capability"),
-  `FSMA 204`    = c("—","—","—","—","—","—","—",
-                    "Required","—","Required"),
+  `FSMA 204`    = c("n/a","n/a","n/a","n/a","n/a","n/a","n/a",
+                    "Required","n/a","Required"),
   Status = rep("$\\square$", 10),
   check.names = FALSE,
   stringsAsFactors = FALSE)

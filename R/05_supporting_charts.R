@@ -285,11 +285,11 @@ c8 <- sku_master_full |>
          annual_gross_margin > 0) |>
   arrange(desc(chargeback_pct_of_gm)) |>
   slice(1:15) |>
-  mutate(label = paste0(sku, " — ", str_trunc(product_name, 30)),
+  mutate(label = paste0(sku, ": ", str_trunc(product_name, 30)),
          label = factor(label, levels = rev(label)),
          is_top = sku == sku[1],   # the worst offender — that's the story
          tooltip = paste0(
-           "<b>", sku, " — ", product_name, "</b><br>",
+           "<b>", sku, ": ", product_name, "</b><br>",
            product_line, "<br>",
            "Chargebacks: ", dollar_short(chargeback_total), "<br>",
            "Annual gross margin: ", dollar_short(annual_gross_margin), "<br>",
@@ -312,7 +312,7 @@ p8_base <- function(use_interactive) {
     scale_fill_manual(values = c(`TRUE`  = LL_BAR_HIGHLIGHT,
                                  `FALSE` = LL_BAR_DEFAULT),
                       guide = "none") +
-    labs(title    = wrap_title("Chargebacks as % of gross margin — top 15 SKUs"),
+    labs(title    = wrap_title("Chargebacks as % of gross margin: top 15 SKUs"),
          subtitle = "Where chargeback dollars are largest relative to the margin the SKU earns",
          x = NULL, y = NULL,
          caption = "Source: sku_master_full (annual_gross_margin = ttm_revenue − ttm_units × cogs_per_unit)") +
@@ -337,7 +337,7 @@ c9 <- time_to_shelf_s |>
              ntile(data_quality_score, 4)],
            levels = c("Worst 25%", "Below average", "Above average", "Best 25%")),
          tooltip = paste0(
-           "<b>", sku, " — ", product_name, "</b><br>",
+           "<b>", sku, ": ", product_name, "</b><br>",
            "Quality score: ", round(data_quality_score, 1), "<br>",
            "Issues: ", issue_count, " of 8<br>",
            "Median days to first scan: ", median_days_to_scan, "<br>",
@@ -383,7 +383,7 @@ p9_base <- function(use_interactive) {
       guide = "none") +
     scale_y_continuous(expand = expansion(mult = c(0.02, 0.14))) +
     labs(title    = wrap_title("Per-SKU view: bottom-half SKUs reach the shelf three times slower"),
-         subtitle = "Days from authorization to first scan — one dot per SKU, by data-quality tier",
+         subtitle = "Days from authorization to first scan. One dot per SKU, by data-quality tier",
          x = NULL,
          y = "Days to first scan",
          caption  = src_caption("Cinderhaven authorization log + sales data")) +
@@ -519,7 +519,7 @@ p12_base <- function(use_interactive) {
          caption = paste0(
            "Baseline: $", formatC(round(current_cb_per_year), big.mark = ",", format = "d"),
            "/yr at ", current_skus, " SKUs × 6 retailers (annualized from 36mo).",
-           " Real growth typically degrades defect rate — this is the floor.")) +
+           " Real growth typically degrades defect rate. This is the floor.")) +
     theme_cinderhaven()
 }
 
@@ -581,7 +581,7 @@ p13_base <- function(use_interactive) {
                        name = NULL,
                        breaks = c("Fail", "Pass")) +
     coord_fixed(clip = "off") +
-    labs(title    = wrap_title(sprintf("%d SKUs fail barcode validation — fails are the red dots",
+    labs(title    = wrap_title(sprintf("%d SKUs fail barcode validation: fails are the red dots",
                            sum(c13_counts$n_fail))),
          subtitle = "Each dot is one SKU. Red = invalid check digit. Validator uses the dataset's mod-10 algorithm (see methodology).",
          x = NULL, y = NULL,
@@ -660,7 +660,7 @@ c15 <- chargebacks_enriched |>
   group_by(month, category) |>
   summarise(amt = sum(amount), n = n(), .groups = "drop") |>
   mutate(tooltip = paste0(
-    "<b>", format(month, "%b %Y"), " — ", category, "</b><br>",
+    "<b>", format(month, "%b %Y"), ": ", category, "</b><br>",
     "Chargebacks: ", dollar_short(amt), "<br>",
     "Events: ", n))
 
@@ -714,7 +714,7 @@ c16_total <- c16 |>
 scale_factor <- max(c16_total$scan_dollars) / max(c16_total$cb_total)
 
 c16$tooltip <- paste0(
-  "<b>", format(c16$month, "%b %Y"), " — ", c16$category, "</b><br>",
+  "<b>", format(c16$month, "%b %Y"), ": ", c16$category, "</b><br>",
   "Scan revenue: ", dollar_short(c16$scan_dollars), "<br>",
   "Chargebacks: ", dollar_short(c16$cb_dollars))
 
@@ -945,7 +945,7 @@ c21 <- sku_dim |>
   left_join(sku_master_full |> select(sku, ttm_revenue), by = "sku") |>
   filter(!is.na(days_since_update)) |>
   mutate(tooltip = paste0(
-    "<b>", sku, " — ", product_name, "</b><br>",
+    "<b>", sku, ": ", product_name, "</b><br>",
     "Days since last update: ", days_since_update, "<br>",
     "Quality score: ", round(data_quality_score, 1), "<br>",
     "Annual revenue: ", dollar_short(ttm_revenue)))
@@ -1039,7 +1039,7 @@ p22_base <- function(use_interactive) {
     scale_x_continuous(expand = expansion(mult = c(0, 0.40))) +
     labs(title    = wrap_title("Serving size is recorded fourteen different ways"),
          subtitle = paste0(nrow(c22),
-           " distinct strings — casing varies ('2 tbsp' vs '2 Tbsp') and the gram weight on '1 tsp' shifts between 2g, 3g, and 5g."),
+           " distinct strings: casing varies ('2 tbsp' vs '2 Tbsp') and the gram weight on '1 tsp' shifts between 2g, 3g, and 5g."),
          x = "SKU count", y = NULL,
          caption = "Source: product_master.serving_size") +
     theme_cinderhaven()
@@ -1057,7 +1057,7 @@ c23 <- sku_master_full |>
   select(sku, product_name, product_line, fix_priority_score, issue_count,
          ttm_revenue, chargeback_total) |>
   mutate(tooltip = paste0(
-    "<b>", sku, " — ", product_name, "</b><br>",
+    "<b>", sku, ": ", product_name, "</b><br>",
     "Fix priority: ", round(fix_priority_score, 0), "<br>",
     "Issues: ", issue_count, " of 8<br>",
     "Annual revenue: ", dollar_short(ttm_revenue), "<br>",
@@ -1101,7 +1101,7 @@ p23_base <- function(use_interactive) {
                       breaks = c("Fix now", "High", "Medium", "Low priority")) +
     scale_x_continuous(breaks = seq(0, 100, 20),
                        expand = expansion(mult = c(0, 0.06))) +
-    labs(title    = wrap_title("Most SKUs cluster in the middle — five need immediate attention"),
+    labs(title    = wrap_title("Most SKUs cluster in the middle, five need immediate attention"),
          subtitle = paste0("All ", nrow(c23), " SKUs ranked by fix-priority score (composite of revenue · quality · chargeback). Higher = fix sooner."),
          x = "Fix-priority score",
          y = NULL,
