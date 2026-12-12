@@ -89,7 +89,6 @@ credentials*
 
 # Workflow state files (dev scaffolding, not portfolio content).
 AUDIT.md
-PLAN.md
 HANDOFF.md
 DECISIONS.md
 FAILURES.md
