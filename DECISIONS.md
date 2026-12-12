@@ -191,3 +191,20 @@ Durable choices with rationale. These should hold across future sessions.
 - **Scope:** `R/02_build_frames.R` `retailer_pnl`: `chargeback_ttm` drives `net_contribution`, `chargeback_pct_of_revenue` and the margin %; gross, trade spend and chargebacks are whole dollars and net is computed from them, so each row's identity holds as displayed. Dashboard Tab 2 (bars, table, caption), chart 3, and a note under the report's retailer table. Test: `tests/test_retailer_pnl_identity.R` (run in CI after the pipeline).
 - **Supersedes:** the 2026-07-31 "Retailer P&L annualizes chargebacks" entry, for `retailer_pnl` only. The report's headline annual chargeback figure is still the 37-month average and the report says so.
 - **Do not:** show `chargeback_total` (full ledger) beside 12-month revenue, or annualize chargebacks inside the P&L.
+
+### 2026-12-11 — The SQLite export is built beside the old one and swapped in only when complete (/improve batch)
+- **Why:** `export()` moved the existing `data/cinderhaven_product_master.db` to `.bak` and then wrote the new file in place. A failure part-way (lost tunnel, bad query) left a half-written export where `R/01_load_raw.R` and `scripts/make_engagement_fixtures.py` read it.
+- **What:** the export writes `cinderhaven_product_master.partial.db`, runs ANALYZE, and only then renames the old file to `.bak` and the partial into place. On any failure the partial is removed and the old export is untouched. Postgres closes in a `finally`. WAL mode is dropped (a rollback-journal file has no sidecars to orphan on rename), and any `-wal`/`-shm` left by an older WAL-mode export moves with the `.bak`. Tests: `tests/test_export_atomic.py`.
+- **Scope:** the one writer of the export, `scripts/export_from_postgres.py` `export()`, in every exit path: success with and without an existing export, a stale partial from a crashed run, and a failure in connect, any table, or ANALYZE. The two readers (`R/01_load_raw.R`, `scripts/make_engagement_fixtures.py`) are unchanged.
+- **Do not:** write the export file in place, or move the existing export aside before the new one is complete, in `export()` or in any future writer of `data/cinderhaven_product_master.db`.
+
+### 2026-12-11 — README refresh steps delete the cache; run_all.R skip logic left as is (safe default for the owner)
+- **Why:** README said the pipeline "detects" a fresh SQLite export. `run_all.R` skips `01_load_raw.R` whenever `DATABASE_URL` is unset and `output/frames/raw_tables.rds` exists, and that file is committed, so the export was ignored (FAILURES 2026-06-13). Changing the skip logic to prefer the SQLite file would switch local runs to whatever SQLite file sits in `data/` (the shared checkout has one from 2026-07-31), which can move figures. That is an owner call, so the docs change instead.
+- **What:** README refresh block is `export && rm output/frames/raw_tables.rds && Rscript R/run_all.R`, so a failed export keeps the cache; `git restore` is named for getting it back.
+
+### 2026-12-11 — Safe defaults taken in the /improve batch (no owner available)
+- **New test not wired into CI:** `tests/test_export_atomic.py` runs locally (psycopg2 installed). The only CI pytest step (client-mode.yml) installs pytest alone; adding psycopg2-binary is a dependency change, so it is logged under Needs you.
+- **POSTGRES_PASSWORD not passed by the export:** README and the docstring say `POSTGRES_PASSWORD=...`, but the default URL carries no password and the variable is only checked for presence. Wiring it in is a credential path, so it is left alone and logged.
+- **No prod guard on the R load path:** `R/01_load_raw.R` connects with `DATABASE_URL` unguarded; CI sets it from a secret, so a guard could block the deploy build. Left alone and logged.
+- **PLAN.md stays gitignored:** updated in the worktree only, not force-added; the improvement-history entry is copied into HANDOFF.md.
+- **Calculator item closed:** calculator.lailarallc.com and audit.lailarallc.com both returned HTTP 200 on 2026-12-11.
