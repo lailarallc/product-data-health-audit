@@ -92,6 +92,11 @@ jobs:
         env:
           PROJECT_ROOT: ${{ github.workspace }}
 
+      - name: Table pager language test
+        run: Rscript tests/test_pager_language.R
+        env:
+          PROJECT_ROOT: ${{ github.workspace }}
+
       - name: Partner-label gate
         run: |
           sudo apt-get install -y --no-install-recommends poppler-utils
