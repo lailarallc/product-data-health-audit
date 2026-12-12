@@ -77,6 +77,21 @@ def test_default_pgpass_location_is_a_credential(exp, monkeypatch, tmp_path):
     assert exp.has_credentials() is True
 
 
+def test_windows_without_appdata_does_not_read_a_cwd_relative_pgpass(exp, monkeypatch, tmp_path):
+    monkeypatch.setattr(exp.os, "name", "nt")
+    monkeypatch.delenv("APPDATA", raising=False)
+    (tmp_path / "postgresql").mkdir()
+    (tmp_path / "postgresql" / "pgpass.conf").write_text("*:*:*:*:x\n")
+    monkeypatch.chdir(tmp_path)
+    assert exp._pgpass_file() is None
+    assert exp.has_credentials() is False
+
+
+def test_empty_pgpassword_is_not_a_credential(exp, monkeypatch):
+    monkeypatch.setenv("PGPASSWORD", "")
+    assert exp.has_credentials() is False
+
+
 def test_database_url_is_a_credential_and_an_empty_one_is_not(exp, monkeypatch):
     monkeypatch.setenv("DATABASE_URL", "")
     assert exp.has_credentials() is False

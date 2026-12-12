@@ -31,7 +31,7 @@ refused <- function(host, port) {
 Sys.unsetenv("ALLOW_PROD_DB")
 
 cat("--- local tunnel ports are refused ---\n")
-for (h in c("localhost", "LOCALHOST", "127.0.0.1", "127.0.1.1", "0.0.0.0", "::1", "[::1]")) {
+for (h in c("localhost", "LOCALHOST", "localhost.", "127.0.0.1", "127.0.1.1", "0", "0.0.0.0", "::1", "[::1]")) {
   for (p in c("5432", "5433", "5434", "15432", "15433")) {
     assert(sprintf("%s:%s refused", h, p), refused(h, p))
   }
@@ -42,6 +42,7 @@ assert("CI-style remote host on 5432 passes", !refused("db.example.net", "5432")
 assert("remote IP on 5434 passes", !refused("10.0.0.5", "5434"))
 assert("localhost on a non-tunnel port passes", !refused("localhost", "55432"))
 assert("127.0.0.1 on 6543 passes", !refused("127.0.0.1", "6543"))
+assert("a leading-zero port is the same port", refused("localhost", "05434"))
 assert("a host that only starts with 'localhost' is not local",
        !refused("localhost.example.net", "5432"))
 

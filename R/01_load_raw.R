@@ -1,6 +1,9 @@
 # 01_load_raw.R
 # Pull tables into memory and persist as a single .rds for downstream scripts.
 # This is the only script that talks to a database directly.
+# Path 1 refuses a local fly-tunnel port (R/00_db_guard.R; ALLOW_PROD_DB=1
+# overrides). Without DATABASE_URL, run_all.R skips this script and uses the
+# cached RDS unless the SQLite export is newer (R/00_raw_cache.R).
 #
 # Data sources (tried in order):
 #   1. DATABASE_URL env var → Postgres marts layer (dim_products, etc.)

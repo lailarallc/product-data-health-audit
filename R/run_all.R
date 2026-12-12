@@ -55,6 +55,16 @@ for (s in R_SCRIPTS) {
     step_banner(paste(s, "(SKIPPED — no DATABASE_URL and no newer SQLite export; using cached RDS)"))
     next
   }
+  sqlite_export <- file.path(ROOT, "data", "cinderhaven_product_master.db")
+  if (s == "R/01_load_raw.R" && !nzchar(Sys.getenv("DATABASE_URL")) &&
+      file.exists(sqlite_export) &&
+      file.exists(file.path(ROOT, "output", "frames", "raw_tables.rds"))) {
+    # Say which data is about to replace the cache: an old export with a newer
+    # mtime than a git-written cache would otherwise move figures silently.
+    cat(sprintf("\nSQLite export (modified %s) is newer than the cached RDS (modified %s): reloading from the export.\n",
+                format(file.mtime(sqlite_export)),
+                format(file.mtime(file.path(ROOT, "output", "frames", "raw_tables.rds")))))
+  }
   step_banner(s)
   tryCatch(
     source(file.path(ROOT, s), echo = FALSE),

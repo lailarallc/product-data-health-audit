@@ -157,12 +157,17 @@ EXPORTS = {
 }
 
 
-def _pgpass_file() -> Path:
-    """The password file libpq reads: PGPASSFILE if set, else the platform default."""
+def _pgpass_file() -> Path | None:
+    """The password file libpq reads: PGPASSFILE if set, else the platform default.
+
+    None on Windows with APPDATA unset: an empty base would make the path
+    relative to the working directory, a file libpq never reads.
+    """
     if os.environ.get("PGPASSFILE"):
         return Path(os.environ["PGPASSFILE"])
     if os.name == "nt":
-        return Path(os.environ.get("APPDATA", "")) / "postgresql" / "pgpass.conf"
+        appdata = os.environ.get("APPDATA")
+        return Path(appdata) / "postgresql" / "pgpass.conf" if appdata else None
     return Path.home() / ".pgpass"
 
 
@@ -174,7 +179,7 @@ def has_credentials() -> bool:
     return bool(
         os.environ.get("DATABASE_URL")
         or os.environ.get("PGPASSWORD")
-        or _pgpass_file().is_file()
+        or (pgpass := _pgpass_file()) is not None and pgpass.is_file()
     )
 
 

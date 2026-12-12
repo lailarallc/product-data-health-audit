@@ -12,8 +12,8 @@
 PROD_TUNNEL_PORTS <- c(5432L, 5433L, 5434L, 15432L, 15433L)
 
 is_local_db_host <- function(host) {
-  h <- tolower(gsub("^\\[|\\]$", "", trimws(host)))
-  h %in% c("", "localhost", "::1", "::", "0.0.0.0") ||
+  h <- sub("\\.$", "", tolower(gsub("^\\[|\\]$", "", trimws(host))))
+  h %in% c("", "0", "localhost", "::1", "::", "0.0.0.0") ||
     grepl("^127\\.", h) ||
     grepl("^::ffff:127\\.", h)
 }

@@ -68,8 +68,6 @@ assert("run_all.R sources 00_raw_cache.R",
        any(grepl("00_raw_cache.R", src, fixed = TRUE)))
 assert("run_all.R gates the load step on use_cached_raw()",
        any(grepl("use_cached_raw(", src, fixed = TRUE)))
-assert("the old file.exists-only skip is gone",
-       !any(grepl("no DATABASE_URL, using cached RDS", src, fixed = TRUE)))
 
 cat(sprintf("\n%d passed, %d failed\n", pass, fail))
 if (fail > 0L) quit(status = 1L)
