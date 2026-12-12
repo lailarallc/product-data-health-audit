@@ -51,7 +51,7 @@ class FakeConn:
 
 
 def _load(monkeypatch, tmp_path, cur):
-    monkeypatch.setenv("DATABASE_URL", "postgresql://localhost:5432/db")
+    monkeypatch.setenv("DATABASE_URL", "postgresql://invalid.invalid:1/db")
     monkeypatch.syspath_prepend(SCRIPTS)
     spec = importlib.util.spec_from_file_location(
         "export_from_postgres", os.path.join(SCRIPTS, "export_from_postgres.py"))
@@ -95,3 +95,41 @@ def test_success_replaces_export_and_keeps_backup(monkeypatch, tmp_path):
     assert _tables(exp.OUT) == set(exp.EXPORTS)
     assert _tables(tmp_path / "out.db.bak") == {"marker"}
     assert not (tmp_path / "out.partial.db").exists()
+
+
+def test_first_run_without_existing_export(monkeypatch, tmp_path):
+    exp = _load(monkeypatch, tmp_path, FakeCursor())
+    exp.export()
+    assert _tables(exp.OUT) == set(exp.EXPORTS)
+    con = sqlite3.connect(str(exp.OUT))
+    assert con.execute("SELECT COUNT(*) FROM product_master").fetchone()[0] == 2
+    con.close()
+    assert not (tmp_path / "out.db.bak").exists()
+
+
+def test_stale_partial_and_old_backup_are_replaced(monkeypatch, tmp_path):
+    exp = _load(monkeypatch, tmp_path, FakeCursor())
+    (tmp_path / "out.partial.db").write_bytes(b"junk from a crashed run")
+    _make_existing(tmp_path / "out.db.bak")
+    _make_existing(exp.OUT)
+    con = sqlite3.connect(str(exp.OUT))
+    con.execute("UPDATE marker SET v = 'previous'")
+    con.commit()
+    con.close()
+    exp.export()
+    assert _tables(exp.OUT) == set(exp.EXPORTS)
+    con = sqlite3.connect(str(tmp_path / "out.db.bak"))
+    assert con.execute("SELECT v FROM marker").fetchone()[0] == "previous"
+    con.close()
+
+
+def test_wal_sidecars_move_with_the_backup(monkeypatch, tmp_path):
+    exp = _load(monkeypatch, tmp_path, FakeCursor())
+    _make_existing(exp.OUT)
+    (tmp_path / "out.db-wal").write_bytes(b"stale wal")
+    (tmp_path / "out.db-shm").write_bytes(b"stale shm")
+    exp.export()
+    assert not (tmp_path / "out.db-wal").exists()
+    assert not (tmp_path / "out.db-shm").exists()
+    assert (tmp_path / "out.db.bak-wal").read_bytes() == b"stale wal"
+    assert _tables(exp.OUT) == set(exp.EXPORTS)

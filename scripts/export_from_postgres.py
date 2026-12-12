@@ -168,22 +168,21 @@ def export():
     # Build the new export beside the old one and swap it in only when every
     # table has been written, so a failure part-way leaves the existing
     # export (which 01_load_raw.R reads) untouched.
-    OUT.parent.mkdir(parents=True, exist_ok=True)
     partial = OUT.with_name(OUT.stem + ".partial.db")
-    if partial.exists():
-        partial.unlink()
-
-    sl = sqlite3.connect(str(partial))
     try:
-        _write_tables(cur, sl)
-        sl.execute("ANALYZE")
-        sl.close()
-    except BaseException:
-        sl.close()
+        OUT.parent.mkdir(parents=True, exist_ok=True)
         partial.unlink(missing_ok=True)
-        pg.close()
+        sl = sqlite3.connect(str(partial))
+        try:
+            _write_tables(cur, sl)
+            sl.execute("ANALYZE")
+        finally:
+            sl.close()
+    except BaseException:
+        partial.unlink(missing_ok=True)
         raise
-    pg.close()
+    finally:
+        pg.close()
 
     if OUT.exists():
         backup = OUT.with_suffix(".db.bak")
@@ -191,6 +190,13 @@ def export():
             backup.unlink()
         print(f"  Backing up existing DB to {backup.name}")
         OUT.rename(backup)
+        # Earlier exports ran in WAL mode. A -wal file left beside OUT would
+        # be replayed into the new file when R opens it, so it goes with the
+        # backup it belongs to.
+        for side in ("-wal", "-shm"):
+            src = OUT.with_name(OUT.name + side)
+            if src.exists():
+                src.replace(backup.with_name(backup.name + side))
     partial.replace(OUT)
 
     size_mb = OUT.stat().st_size / (1024 * 1024)
