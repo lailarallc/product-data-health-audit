@@ -165,16 +165,39 @@ def export():
     pg.set_session(readonly=True)
     cur = pg.cursor()
 
+    # Build the new export beside the old one and swap it in only when every
+    # table has been written, so a failure part-way leaves the existing
+    # export (which 01_load_raw.R reads) untouched.
     OUT.parent.mkdir(parents=True, exist_ok=True)
+    partial = OUT.with_name(OUT.stem + ".partial.db")
+    if partial.exists():
+        partial.unlink()
+
+    sl = sqlite3.connect(str(partial))
+    try:
+        _write_tables(cur, sl)
+        sl.execute("ANALYZE")
+        sl.close()
+    except BaseException:
+        sl.close()
+        partial.unlink(missing_ok=True)
+        pg.close()
+        raise
+    pg.close()
+
     if OUT.exists():
         backup = OUT.with_suffix(".db.bak")
         if backup.exists():
             backup.unlink()
         print(f"  Backing up existing DB to {backup.name}")
         OUT.rename(backup)
+    partial.replace(OUT)
 
-    sl = sqlite3.connect(str(OUT))
-    sl.execute("PRAGMA journal_mode=WAL")
+    size_mb = OUT.stat().st_size / (1024 * 1024)
+    print(f"\nExported to {OUT} ({size_mb:.1f} MB)")
+
+
+def _write_tables(cur, sl):
     sl.execute("PRAGMA synchronous=NORMAL")
 
     for table_name, query in EXPORTS.items():
@@ -213,13 +236,6 @@ def export():
 
         sl.commit()
         print(f"  {table_name}: {total:,} rows")
-
-    sl.execute("ANALYZE")
-    sl.close()
-    pg.close()
-
-    size_mb = OUT.stat().st_size / (1024 * 1024)
-    print(f"\nExported to {OUT} ({size_mb:.1f} MB)")
 
 
 if __name__ == "__main__":
