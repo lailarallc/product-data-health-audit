@@ -19,6 +19,7 @@ format:
     fig-align: center
     embed-resources: false
     css: assets/report.css
+    include-after-body: assets/stack-labels.html
     grid:
       sidebar-width: 250px
       body-width: 900px

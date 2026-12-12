@@ -1,0 +1,51 @@
+<!-- Phone table labels (design system Tables > Mobile, owner ruling 2026-12-09).
+     At 640px and below report.css stacks every table row as a labeled block.
+     The label text comes from each table's own header row: pandoc pipe tables
+     and reactable cells carry no per-cell attributes, so this copies each
+     column header into data-label on its cells. The first column names the row
+     and gets no label. reactable re-renders on sort, filter, search and paging,
+     so its tables are relabeled whenever their DOM changes. -->
+<script>
+(function () {
+  function text(el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; }
+
+  function labelKable(table) {
+    var heads = Array.prototype.map.call(table.querySelectorAll('thead th'), text);
+    if (!heads.length) return;
+    table.setAttribute('role', 'table');
+    Array.prototype.forEach.call(table.querySelectorAll('thead, tbody, tfoot'), function (g) { g.setAttribute('role', 'rowgroup'); });
+    Array.prototype.forEach.call(table.querySelectorAll('tr'), function (tr) { tr.setAttribute('role', 'row'); });
+    Array.prototype.forEach.call(table.querySelectorAll('thead th'), function (th) { th.setAttribute('role', 'columnheader'); });
+    Array.prototype.forEach.call(table.querySelectorAll('tbody tr, tfoot tr'), function (tr) {
+      Array.prototype.forEach.call(tr.children, function (td, i) {
+        td.setAttribute('role', 'cell');
+        if (i > 0 && heads[i]) td.setAttribute('data-label', heads[i]);
+      });
+    });
+  }
+
+  function labelReactable(root) {
+    var heads = Array.prototype.map.call(root.querySelectorAll('.rt-tr-header > .rt-th'), text);
+    if (!heads.length) return;
+    Array.prototype.forEach.call(root.querySelectorAll('.rt-tbody .rt-tr, .rt-tr-filters'), function (tr) {
+      var isFilter = tr.classList.contains('rt-tr-filters');
+      Array.prototype.forEach.call(tr.querySelectorAll(':scope > .rt-td'), function (td, i) {
+        var label = (i > 0 || isFilter) ? heads[i] : '';
+        if (label && td.getAttribute('data-label') !== label) td.setAttribute('data-label', label);
+      });
+    });
+  }
+
+  function init() {
+    Array.prototype.forEach.call(document.querySelectorAll('main table'), labelKable);
+    Array.prototype.forEach.call(document.querySelectorAll('.reactable'), function (root) {
+      labelReactable(root);
+      new MutationObserver(function () { labelReactable(root); })
+        .observe(root, { childList: true, subtree: true });
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>

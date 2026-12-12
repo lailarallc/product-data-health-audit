@@ -9,6 +9,7 @@ format:
     css:
       - assets/report.css
       - assets/dashboard.css
+    include-after-body: assets/stack-labels.html
     fig-align: center
     page-layout: full
 execute:

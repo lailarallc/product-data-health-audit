@@ -140,6 +140,117 @@ main.content table.table {
 th { border-bottom: 2px solid var(--ll-text); text-align: left; padding: 0.4rem 0.6rem; white-space: nowrap; }
 td { border-bottom: 1px solid var(--ll-gridline); padding: 0.35rem 0.6rem; white-space: nowrap; }
 
+/* ── Phones: tables stack as labeled blocks (DS Tables > Mobile) ─────────
+   Owner ruling 2026-12-09: at 640px and below nothing scrolls sideways.
+   Each row becomes a block; each cell is one line with its column header
+   (data-label, set from the header row by assets/stack-labels.html) on the
+   left and the value on the right. The first column names the row and reads
+   as the block's first line. Header rows are clipped, not removed, so screen
+   readers keep them. reactable's column filters stay usable as labeled lines;
+   sorting by header is not available at this width. */
+@media (max-width: 640px) {
+  .table-wrapper,
+  div.cell-output-display,
+  .cell-output-display {
+    overflow-x: visible !important;
+  }
+
+  /* pandoc / kable tables */
+  main.content table.table,
+  main.content table.table tbody,
+  main.content table.table tfoot,
+  main.content table.table tr,
+  main.content table.table td {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  main.content table.table { overflow-x: visible; }
+  main.content table.table thead,
+  .reactable .rt-tr-header {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  main.content table.table tbody tr {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--ll-gridline);
+  }
+  main.content table.table td {
+    border: none;
+    padding: 4px 12px;
+    white-space: normal;
+    text-align: left !important;
+  }
+
+  /* reactable (div-based; widths and flex come in as inline styles) */
+  .cell-output-display .reactable .rt-table,
+  .reactable .rt-table {
+    display: block !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+  }
+  .reactable .rt-thead,
+  .reactable .rt-tbody,
+  .reactable .rt-tr-group,
+  .reactable .rt-tr {
+    display: block !important;
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+  .reactable .rt-tbody .rt-tr-group {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--ll-gridline);
+  }
+  .reactable .rt-tr-filters { padding: 8px 0; border-bottom: 1px solid var(--ll-gridline); }
+  /* reactable makes the header group sticky; stacked, the filter lines would
+     pin a third of the screen over the rows */
+  .reactable .rt-thead { position: static !important; }
+  .reactable .rt-td {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    flex: none !important;
+    box-sizing: border-box;
+    border: none !important;
+    padding: 4px 12px !important;
+    white-space: normal !important;
+  }
+  .reactable .rt-td-inner { padding: 0 !important; white-space: normal !important; }
+
+  /* the labeled line, shared by both table kinds */
+  main.content table.table td[data-label],
+  .reactable .rt-td[data-label] {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    text-align: right !important;
+    overflow-wrap: anywhere;
+  }
+  main.content table.table td[data-label]::before,
+  .reactable .rt-td[data-label]::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    max-width: 50%;
+    text-align: left;
+    font-family: var(--ll-sans);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ll-text-sec);
+  }
+  /* cells shaded by value (ramps, flags) set their own text color; the label
+     takes it so it stays readable on the darker fills */
+  .reactable .rt-td[data-label][style*="background"]::before { color: inherit; }
+  .reactable .rt-td-filter[data-label] { align-items: center; }
+  .reactable .rt-td-filter[data-label] .rt-filter { flex: 1 1 auto; min-width: 0; }
+  main.content table.table td:empty { display: none; }
+}
+
 figure { margin: 1.5rem 0; }
 figcaption { font-size: 0.88rem; color: var(--ll-text-sec); font-style: italic; }
 

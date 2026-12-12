@@ -341,3 +341,33 @@ blockquote strong {
     overflow-x: visible !important;
   }
 }
+
+/* ── Phones: reactable rows stack as labeled blocks ──────────────────
+   The stacking rules live in report.css (DS Tables > Mobile, owner ruling
+   2026-12-09). This file's own !important body-cell, sticky-SKU and
+   ≤1439px scroll rules would otherwise win, so they are undone here. */
+@media (max-width: 640px) {
+  .wide-table-container .reactable .rt-table {
+    overflow: visible !important;
+  }
+  .reactable .rt-tbody .rt-td,
+  .Reactable .rt-tbody .rt-td,
+  .rt-tbody .rt-td {
+    padding: 4px 12px !important;
+    border-bottom: none !important;
+    white-space: normal !important;
+  }
+  .rt-tbody .rt-td.col-still-broken,
+  .rt-tbody .rt-td.col-sku {
+    min-width: 0 !important;
+  }
+  .wide-table-container .rt-td.col-sku,
+  .wide-table-container .rt-th.col-sku {
+    position: static !important;
+  }
+  .wide-table-container .rt-tbody .rt-td.col-sku,
+  .wide-table-container .rt-tbody .rt-tr-striped .rt-td.col-sku {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+}
