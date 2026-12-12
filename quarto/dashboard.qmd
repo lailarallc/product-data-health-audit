@@ -31,6 +31,7 @@ suppressPackageStartupMessages({
 
 source("../R/00_theme.R")  # cinderhaven_palette + theme_cinderhaven_*
 source("../R/engagement.R")
+source("../R/reactable_lang.R")  # every table pager reads "1 to 15 of 50 rows"
 eng          <- load_engagement("..")
 client_name  <- eng$client_name
 client_short <- eng$client_short

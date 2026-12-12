@@ -112,6 +112,7 @@ suppressPackageStartupMessages({
 # client-specific value flows from engagement.yml (demo: engagement.demo.yml),
 # so there is no hardcoded client residue on the client path.
 source("../R/engagement.R")
+source("../R/reactable_lang.R")  # every table pager reads "1 to 15 of 50 rows"
 eng          <- load_engagement("..")
 client_name  <- eng$client_name
 client_short <- eng$client_short
