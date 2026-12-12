@@ -41,5 +41,5 @@ jobs:
           pip install "lailara_engagement @ git+https://x-access-token:${LAILARA_ENGAGEMENT_TOKEN}@github.com/MsShawnP/lailara-engagement.git@v0.2.2#subdirectory=lib"
       - name: Client-mode suite
         run: python -m pytest tests/test_preflight_wiring.py -q
-      - name: Export atomic-swap tests (no database: psycopg2.connect is faked)
-        run: python -m pytest tests/test_export_atomic.py -q
+      - name: Export tests (no database: psycopg2.connect is faked)
+        run: python -m pytest tests/test_export_atomic.py tests/test_export_credentials.py -q
