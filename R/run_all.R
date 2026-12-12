@@ -46,13 +46,14 @@ t0 <- Sys.time()
 
 # ---- R steps -------------------------------------------------------------
 
+source(file.path(ROOT, "R", "00_raw_cache.R"))
+
 for (s in R_SCRIPTS) {
-  if (s == "R/01_load_raw.R" && !nzchar(Sys.getenv("DATABASE_URL"))) {
-    rds_path <- file.path(ROOT, "output", "frames", "raw_tables.rds")
-    if (file.exists(rds_path)) {
-      step_banner(paste(s, "(SKIPPED — no DATABASE_URL, using cached RDS)"))
-      next
-    }
+  if (s == "R/01_load_raw.R" &&
+      use_cached_raw(file.path(ROOT, "output", "frames", "raw_tables.rds"),
+                     file.path(ROOT, "data", "cinderhaven_product_master.db"))) {
+    step_banner(paste(s, "(SKIPPED — no DATABASE_URL and no newer SQLite export; using cached RDS)"))
+    next
   }
   step_banner(s)
   tryCatch(
