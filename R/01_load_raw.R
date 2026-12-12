@@ -31,6 +31,10 @@ if (nchar(db_url) > 0) {
   m <- regmatches(db_url, regexec("^postgres(?:ql)?://([^:]+):([^@]+)@([^:]+):(\\d+)/(.+)$", db_url))[[1]]
   if (length(m) < 6) stop("Cannot parse DATABASE_URL. Expected: postgresql://user:pass@host:port/dbname")
 
+  # Refuse a local fly tunnel to production; CI's remote host passes.
+  source(file.path(ROOT, "R", "00_db_guard.R"))
+  assert_not_local_prod_tunnel(m[4], m[5])
+
   con <- dbConnect(
     Postgres(),
     dbname   = m[6],
