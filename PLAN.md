@@ -90,8 +90,13 @@ Live at https://audit.lailarallc.com/
 - [x] Export writes `<name>.partial.db` and swaps it in only when complete; Postgres always closed; stale WAL sidecars move with the backup (tests/test_export_atomic.py, 5 tests)
 - [x] README refresh steps delete the cache only after a successful export (chained with &&), with `git restore` noted
 - [x] Close the calculator-live item (HTTP 200)
+- [x] 2026-12-12 #91: PLAN.md tracked
+- [x] 2026-12-12 #92: export tests in client-mode CI (psycopg2-binary==2.9.13)
+- [x] 2026-12-12 #93: export docs and presence check use PGPASSWORD / pgpass
+- [x] 2026-12-12 #94: R load-path guard against local tunnel ports
+- [x] 2026-12-12 #95: run_all.R prefers a newer SQLite export over the cached RDS
 
-**Out of scope:** dead `mean_dq_*` vars (needs an R render to verify; renders are off-limits in this batch); run_all.R auto-preferring a fresh SQLite export (would change which data local runs use; owner call); wiring test_export_atomic.py into CI (needs psycopg2-binary in the client-mode job); POSTGRES_PASSWORD not passed by the export (credential path; owner); prod guard on the R load path (CI connects with the DATABASE_URL secret; owner); docs/process FSMA wording (left by owner's choice 2026-12-06).
+**Out of scope:** (2026-12-12: the run_all.R, CI, POSTGRES_PASSWORD and R-guard items below were done as #92-95) dead `mean_dq_*` vars (needs an R render to verify; renders are off-limits in this batch); run_all.R auto-preferring a fresh SQLite export (would change which data local runs use; owner call); wiring test_export_atomic.py into CI (needs psycopg2-binary in the client-mode job); POSTGRES_PASSWORD not passed by the export (credential path; owner); prod guard on the R load path (CI connects with the DATABASE_URL secret; owner); docs/process FSMA wording (left by owner's choice 2026-12-06).
 
 **Definition of done:** `python -m pytest tests -q` passes with the 5 new export tests; the failure test fails on the old export code; README refresh block uses && and the drift gate is clean; branch `claude/improve-2026-12-11` holds one commit per concern, not pushed.
 
