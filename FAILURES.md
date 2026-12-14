@@ -183,3 +183,14 @@ Approaches that didn't work and why, so we don't repeat them.
 - **What happened:** Running the golden normalizer locally raised a UnicodeEncodeError writing to the cp1252 console.
 - **Fix:** Run with `PYTHONIOENCODING=utf-8`.
 - **Tags:** windows, encoding, golden
+
+### 2026-12-11 — First atomic-export test compared table sets including `sqlite_stat1`
+- **What happened:** The success test asserted the swapped-in export's tables equal `EXPORTS`; ANALYZE adds `sqlite_stat1`, so it failed.
+- **Fix:** The helper lists tables `NOT LIKE 'sqlite_%'`.
+- **Tags:** sqlite, tests
+
+### 2026-12-11 — test_canonical_regression.R cannot run without pipeline output
+- **What happened:** `Rscript tests/test_canonical_regression.R` stops: `output/frames/sku_master_full.csv` does not exist in a fresh worktree. `tests/test_retailer_pnl_identity.R` and `scripts/check_partner_labels.py` likewise need `R/run_all.R` output.
+- **Why:** these read built frames and rendered files; the batch rules forbid running the pipeline/render locally.
+- **Fix:** none needed. The P&L identity test and the partner-label gate run in CI after the pipeline; `test_canonical_regression.R` is in no CI step. Locally, run all three only after `run_all.R`.
+- **Tags:** tests, R, pipeline

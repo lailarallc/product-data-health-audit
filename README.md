@@ -43,11 +43,11 @@ The Shiny calculator runs separately: `Rscript -e "shiny::runApp('shiny/')"`.
 
 ```bash
 flyctl proxy 5434 -a cinderhaven-db          # in another terminal
-ALLOW_PROD_DB=1 POSTGRES_PASSWORD=... python scripts/export_from_postgres.py
-Rscript R/run_all.R
+ALLOW_PROD_DB=1 PGPASSWORD=... python scripts/export_from_postgres.py \
+  && Rscript R/run_all.R
 ```
 
-The export script runs mart-level transformations and writes `data/cinderhaven_product_master.db` (SQLite); the R pipeline detects it and refreshes the cache. Alternatively, set `DATABASE_URL` in `.Renviron` to connect the R pipeline directly to Postgres marts.
+The export authenticates through libpq: `PGPASSWORD`, or a pgpass file (`~/.pgpass`; `%APPDATA%\postgresql\pgpass.conf` on Windows), or a full `DATABASE_URL`. `POSTGRES_PASSWORD` is not read. The export script runs mart-level transformations and writes `data/cinderhaven_product_master.db` (SQLite). When `DATABASE_URL` is not set, `run_all.R` uses `output/frames/raw_tables.rds` unless the SQLite export is newer than it; a fresh export is therefore read and the cache rebuilt from it, and a failed export leaves the cache in use. `git restore output/frames/raw_tables.rds` brings the committed cache back. Alternatively, set `DATABASE_URL` in `.Renviron` to connect the R pipeline directly to Postgres marts.
 
 ## Tech stack
 

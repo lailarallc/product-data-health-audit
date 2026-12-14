@@ -1,5 +1,46 @@
 # Handoff — Product Data Health Audit
 
+## 2026-12-12 — NEEDS-YOU #91-95 (owner-approved batch)
+
+**Branch:** `claude/improve-2026-12-11` (worktree `product-data-health-audit-improve-2026-12-11`). Local commits only: not pushed, not merged.
+
+- 2026-12-12 #91 (= #61) DONE: PLAN.md un-ignored and committed; checked for secrets and local paths first.
+- 2026-12-12 #92 DONE: client-mode CI installs psycopg2-binary==2.9.13 (no repo pin existed; latest 2.9.x) and runs the export tests. client-mode does not deploy.
+- 2026-12-12 #93 DONE: export docs say PGPASSWORD / pgpass / DATABASE_URL; the presence check follows them; POSTGRES_PASSWORD no longer read. 9 tests in `tests/test_export_credentials.py`.
+- 2026-12-12 #94 DONE: `R/00_db_guard.R` refuses local hosts on the fleet tunnel ports; remote CI host passes. `tests/test_db_guard.R` (55 checks, base R).
+- 2026-12-12 #95 DONE: `run_all.R` reloads from a SQLite export newer than the cached RDS and prints both mtimes. `tests/test_raw_cache.R` (9 checks). Shared checkout: cache is newer than its 2026-07-31 export, so nothing moves there.
+- Tests: pytest 14 -> 23 passed; CI filter `test_preflight_wiring.py` 3 -> 3; `test_mod10.R` 28 -> 28. Pipeline not run (by brief).
+- ce-code-review (7 reviewers): fixes committed in db8eb51; DECISIONS 2026-12-12 records the calls.
+
+**Needs you:** (1) wire `tests/test_db_guard.R` and `tests/test_raw_cache.R` into CI: the R step is in render.yml, which deploys; (2) the R guard is a port list, not prod_guard's process check (see DECISIONS 2026-12-12); (3) merging this branch changes the R load path that render.yml runs with the DATABASE_URL secret, so it is not doc-only.
+
+---
+
+## 2026-12-11 — /improve batch pass (export safety, refresh docs)
+
+**Branch / worktree:** `claude/improve-2026-12-11` at `../product-data-health-audit-improve-2026-12-11` (from origin/main feff77f). Local commits only: not pushed, not merged.
+
+**Did:**
+- `scripts/export_from_postgres.py`: builds `cinderhaven_product_master.partial.db` and swaps it in only when complete; Postgres always closed; stale WAL sidecars move with the `.bak`. 5 tests in `tests/test_export_atomic.py` (no database opened).
+- README refresh block: `export && rm output/frames/raw_tables.rds && Rscript R/run_all.R`; `git restore` noted.
+- PLAN calculator-live item closed (HTTP 200). ce-code-review ran (6 lenses); confirmed findings fixed.
+
+**Tests:** CI commands (engagement guard, canonical drift, `pytest tests/test_preflight_wiring.py`, `Rscript tests/test_mod10.R`) pass before and after. Full `pytest tests`: 9 passed before, 14 after. Not run: `R/run_all.R` and anything after it (P&L identity, partner labels, canonical regression), calculator smoke (Docker).
+
+**Improvement History entry (PLAN.md is gitignored, so it is copied here):**
+- 2026-12-11 — Improvement pass. Trigger: scheduled (overdue since 2026-10-29). Fixed: atomic export + tests; README refresh steps; calculator item closed. Deferred: CI wiring of the new test, R-path prod guard, POSTGRES_PASSWORD, run_all.R skip logic, dead `mean_dq_*` vars. **Next review:** 2027-01-08.
+
+**Needs you:** (items 1-5 resolved 2026-12-12, see the entry above)
+1. PLAN.md is gitignored (.gitignore:92), so origin has no plan or improvement history. Un-ignore? (HANDOFF/DECISIONS/FAILURES are listed there too but tracked.)
+2. Wire `tests/test_export_atomic.py` into CI? Needs `pip install psycopg2-binary` in client-mode.yml (dependency change).
+3. The export's documented `POSTGRES_PASSWORD=...` is never sent to Postgres (the default URL has no password). Wire it in, or change the docs to `PGPASSWORD`/`DATABASE_URL`? Credential path, so left alone.
+4. `R/01_load_raw.R` connects without the prod guard. A guard would also run in CI, where DATABASE_URL comes from a secret and may be the Fly host. Your call.
+5. `run_all.R` could prefer a fresh SQLite export over the committed cache automatically. This changes which data local runs use, so it was left alone and documented instead.
+
+**Next:** Review and merge `claude/improve-2026-12-11` (as of 2026-12-11 it touched no deploy path; the 2026-12-12 commits change R/01_load_raw.R and R/run_all.R, which render.yml runs). The shared checkout's `main` is 6 commits behind origin/main.
+
+---
+
 ## 2026-12-07 16:47 (wrap): Prompt B wording and display fixes
 
 **Started from:** Prompt B, job 5: Data Debt Calculator labels clipped on narrow screens; the monday-morning-report velocity table (built here, quarto/dashboard) was too wide.

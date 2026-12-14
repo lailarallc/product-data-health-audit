@@ -12,7 +12,11 @@ The export does the raw-to-mart transformation that dbt previously handled:
 
 Usage:
     flyctl proxy 5434 -a cinderhaven-db  # in another terminal
-    ALLOW_PROD_DB=1 POSTGRES_PASSWORD=... python scripts/export_from_postgres.py
+    ALLOW_PROD_DB=1 PGPASSWORD=... python scripts/export_from_postgres.py
+
+The password reaches Postgres through libpq: PGPASSWORD, or a pgpass file
+(~/.pgpass; %APPDATA%\\postgresql\\pgpass.conf on Windows; or PGPASSFILE).
+Or set DATABASE_URL. POSTGRES_PASSWORD is not read.
 """
 from __future__ import annotations
 
@@ -27,7 +31,6 @@ import psycopg2
 import prod_guard
 
 PGPORT = os.environ.get("PGPORT", "5434")
-PGPASS = os.environ.get("POSTGRES_PASSWORD", "")
 DB_URL = os.environ.get(
     "DATABASE_URL",
     f"postgresql://postgres@127.0.0.1:{PGPORT}/cinderhaven",
@@ -154,9 +157,35 @@ EXPORTS = {
 }
 
 
+def _pgpass_file() -> Path | None:
+    """The password file libpq reads: PGPASSFILE if set, else the platform default.
+
+    None on Windows with APPDATA unset: an empty base would make the path
+    relative to the working directory, a file libpq never reads.
+    """
+    if os.environ.get("PGPASSFILE"):
+        return Path(os.environ["PGPASSFILE"])
+    if os.name == "nt":
+        appdata = os.environ.get("APPDATA")
+        return Path(appdata) / "postgresql" / "pgpass.conf" if appdata else None
+    return Path.home() / ".pgpass"
+
+
+def has_credentials() -> bool:
+    """True if libpq has a password to send, or DATABASE_URL names the target.
+
+    Only presence is checked; no value is read or printed.
+    """
+    return bool(
+        os.environ.get("DATABASE_URL")
+        or os.environ.get("PGPASSWORD")
+        or (pgpass := _pgpass_file()) is not None and pgpass.is_file()
+    )
+
+
 def export():
-    if not PGPASS and "DATABASE_URL" not in os.environ:
-        print("Set POSTGRES_PASSWORD or DATABASE_URL.", file=sys.stderr)
+    if not has_credentials():
+        print("Set PGPASSWORD (or use a pgpass file) or DATABASE_URL.", file=sys.stderr)
         sys.exit(1)
 
     print(f"Connecting to Postgres...")
@@ -165,16 +194,45 @@ def export():
     pg.set_session(readonly=True)
     cur = pg.cursor()
 
-    OUT.parent.mkdir(parents=True, exist_ok=True)
+    # Build the new export beside the old one and swap it in only when every
+    # table has been written, so a failure part-way leaves the existing
+    # export (which 01_load_raw.R reads) untouched.
+    partial = OUT.with_name(OUT.stem + ".partial.db")
+    try:
+        OUT.parent.mkdir(parents=True, exist_ok=True)
+        partial.unlink(missing_ok=True)
+        sl = sqlite3.connect(str(partial))
+        try:
+            _write_tables(cur, sl)
+            sl.execute("ANALYZE")
+        finally:
+            sl.close()
+    except BaseException:
+        partial.unlink(missing_ok=True)
+        raise
+    finally:
+        pg.close()
+
     if OUT.exists():
         backup = OUT.with_suffix(".db.bak")
         if backup.exists():
             backup.unlink()
         print(f"  Backing up existing DB to {backup.name}")
         OUT.rename(backup)
+        # Earlier exports ran in WAL mode. A -wal file left beside OUT would
+        # be replayed into the new file when R opens it, so it goes with the
+        # backup it belongs to.
+        for side in ("-wal", "-shm"):
+            src = OUT.with_name(OUT.name + side)
+            if src.exists():
+                src.replace(backup.with_name(backup.name + side))
+    partial.replace(OUT)
 
-    sl = sqlite3.connect(str(OUT))
-    sl.execute("PRAGMA journal_mode=WAL")
+    size_mb = OUT.stat().st_size / (1024 * 1024)
+    print(f"\nExported to {OUT} ({size_mb:.1f} MB)")
+
+
+def _write_tables(cur, sl):
     sl.execute("PRAGMA synchronous=NORMAL")
 
     for table_name, query in EXPORTS.items():
@@ -213,13 +271,6 @@ def export():
 
         sl.commit()
         print(f"  {table_name}: {total:,} rows")
-
-    sl.execute("ANALYZE")
-    sl.close()
-    pg.close()
-
-    size_mb = OUT.stat().st_size / (1024 * 1024)
-    print(f"\nExported to {OUT} ({size_mb:.1f} MB)")
 
 
 if __name__ == "__main__":
