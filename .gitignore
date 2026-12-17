@@ -79,6 +79,7 @@ venv/
 # Secrets and credentials — never commit these.
 .env
 .env.*
+!.env.example
 .Renviron
 *.pem
 *.key
