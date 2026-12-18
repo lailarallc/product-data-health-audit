@@ -712,3 +712,15 @@ The full pipeline builds, all reports render, CI is green, and the site is live 
 **State:** Main is clean and deployed. The rendered site never read the slice, so nothing visible changed. Platform PR #7 open, not merged.
 
 **Next:** (1) Shawn removes the 600-row paragraph from the data quality audit post (bundled with the GDSN post fix). (2) After R1 merges platform #7 and reseeds, re-pull `raw_tables.rds` here and re-run the golden comparison. (3) Canon says 10 invalid check digits, data has 12 — recorded in the platform HANDOFF for the platform session.
+
+## 2026-12-17 19:10
+
+**What changed:** `scripts/export_from_postgres.py` now load secrets from this repo's gitignored `.env` (PR #35).
+
+**Why:** Secrets come from the repo's own `.env`, never from Windows variables (global CLAUDE.md, 2026-12-17). CI and live apps keep their own secrets.
+
+**State:** The cinderhaven-db superuser password was rotated today and this repo's `.env` holds the new one; one script was proven to connect from `.env` alone.
+
+**Next:** Nothing open from this change.
+
+---
