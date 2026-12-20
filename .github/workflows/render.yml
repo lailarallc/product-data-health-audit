@@ -45,6 +45,9 @@ jobs:
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2
         with:
+          # Pinned: "latest" needs a GitHub API lookup that has failed with 403.
+          # 1.11.9 is the current stable release and what main rendered with.
+          version: 1.11.9
           tinytex: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
