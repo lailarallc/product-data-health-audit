@@ -760,3 +760,15 @@ The full pipeline builds, all reports render, CI is green, and the site is live 
 **Next:** Bump the pin by hand when Quarto ships a new stable release.
 
 ---
+
+## 2026-12-20 18:41
+
+**What changed:** Correction: the Quarto 1.11.9 pin (PR #40) does not stop the report job's 403
+
+**Why:** The 403 comes from 1.11.9's own TinyTeX lookup on GitHub without the job's token (fixed in quarto-cli#15388, shipped only in 1.12.3, a prerelease). The pin only skips the quarto.org version lookup. Shawn approved the stable pin 2026-12-20 on the belief it fixed the 403.
+
+**State:** render.yml pins 1.11.9; outputs unchanged; the 403 can still recur and a re-run still clears it.
+
+**Next:** Shawn's ruling (OPEN-ITEMS #70): pin 1.12.3 until stable 1.12 ships, or keep 1.11.9 and re-run on a 403.
+
+---
