@@ -736,3 +736,15 @@ The full pipeline builds, all reports render, CI is green, and the site is live 
 **Next:** Nothing open from this change.
 
 ---
+
+## 2026-12-20 10:44
+
+**What changed:** The calculator's Fly deploy waits for its smoke test, and setup-flyctl is pinned to 1.6
+
+**Why:** A failing test could still reach the live app, and the deploy tool was an unpinned master (NEEDS-YOU #144).
+
+**State:** Workflow files only; no app code or figure changed. The smoke test builds the image, starts it and renders every output.
+
+**Next:** Nothing open from this change.
+
+---
