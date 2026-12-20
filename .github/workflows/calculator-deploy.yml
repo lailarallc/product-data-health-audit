@@ -14,12 +14,17 @@ on:
   workflow_dispatch:
 
 jobs:
+  # The deploy waits for the repo's own test workflow; a failure there stops it.
+  smoke:
+    uses: ./.github/workflows/calculator-smoke.yml
+
   deploy:
     name: Deploy Shiny app to Fly
+    needs: smoke
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - uses: superfly/flyctl-actions/setup-flyctl@master
+      - uses: superfly/flyctl-actions/setup-flyctl@ed8efb33836e8b2096c7fd3ba1c8afe303ebbff1 # 1.6
       - name: flyctl deploy
         working-directory: shiny
         run: flyctl deploy --remote-only
