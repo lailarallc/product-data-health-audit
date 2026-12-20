@@ -748,3 +748,15 @@ The full pipeline builds, all reports render, CI is green, and the site is live 
 **Next:** Nothing open from this change.
 
 ---
+
+## 2026-12-20 16:38
+
+**What changed:** Quarto pinned to 1.11.9 in render.yml (PR #40, 682a396)
+
+**Why:** OPEN-ITEMS #32: skip the latest-release lookup behind the recurring 403. 1.12.x are prereleases, so 1.11.9 stable, not 1.12.3 (DECISIONS 2026-12-20).
+
+**State:** PR render vs main: report and dashboard HTML differ only in widget IDs and the bootstrap hash; report and tearsheet PDF text identical. Main render deployed; live report, dashboard and both PDFs serve 200.
+
+**Next:** Bump the pin by hand when Quarto ships a new stable release.
+
+---
