@@ -772,3 +772,15 @@ The full pipeline builds, all reports render, CI is green, and the site is live 
 **Next:** Shawn's ruling (OPEN-ITEMS #70): pin 1.12.3 until stable 1.12 ships, or keep 1.11.9 and re-run on a 403.
 
 ---
+
+## 2026-12-21 12:30
+
+**What changed:** `permissions: contents: read` in every workflow that lacked it.
+
+**Why:** OPEN-ITEMS #75. The code scan asks each workflow to say how little access its token needs.
+
+**State:** Workflow files only; no app code or figure changed.
+
+**Next:** Nothing open from this change.
+
+---

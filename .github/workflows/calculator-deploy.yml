@@ -13,6 +13,9 @@ on:
       - ".github/workflows/calculator-deploy.yml"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   # The deploy waits for the repo's own test workflow; a failure there stops it.
   smoke:
