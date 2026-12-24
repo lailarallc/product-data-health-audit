@@ -12,10 +12,11 @@ The export does the raw-to-mart transformation that dbt previously handled:
 
 Usage:
     flyctl proxy 5434 -a cinderhaven-db  # in another terminal
-    ALLOW_PROD_DB=1 PGPASSWORD=... python scripts/export_from_postgres.py
+    ALLOW_PROD_DB=1 PGUSER=... PGPASSWORD=... python scripts/export_from_postgres.py
 
 The password reaches Postgres through libpq: PGPASSWORD, or a pgpass file
 (~/.pgpass; %APPDATA%\\postgresql\\pgpass.conf on Windows; or PGPASSFILE).
+PGUSER names the login; none is guessed.
 Or set DATABASE_URL. POSTGRES_PASSWORD is not read.
 """
 from __future__ import annotations
@@ -46,7 +47,7 @@ _load_dotenv()
 PGPORT = os.environ.get("PGPORT", "5434")
 DB_URL = os.environ.get(
     "DATABASE_URL",
-    f"postgresql://postgres@127.0.0.1:{PGPORT}/cinderhaven",
+    f"postgresql://127.0.0.1:{PGPORT}/cinderhaven",  # libpq takes the user from PGUSER
 )
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -185,20 +186,20 @@ def _pgpass_file() -> Path | None:
 
 
 def has_credentials() -> bool:
-    """True if libpq has a password to send, or DATABASE_URL names the target.
+    """True if PGUSER names a login and libpq has its password, or DATABASE_URL names the target.
 
     Only presence is checked; no value is read or printed.
     """
     return bool(
         os.environ.get("DATABASE_URL")
-        or os.environ.get("PGPASSWORD")
-        or (pgpass := _pgpass_file()) is not None and pgpass.is_file()
+        or os.environ.get("PGUSER")
+        and (os.environ.get("PGPASSWORD") or (pgpass := _pgpass_file()) is not None and pgpass.is_file())
     )
 
 
 def export():
     if not has_credentials():
-        print("Set PGPASSWORD (or use a pgpass file) or DATABASE_URL.", file=sys.stderr)
+        print("Set DATABASE_URL, or PGUSER with PGPASSWORD (or a pgpass file).", file=sys.stderr)
         sys.exit(1)
 
     print(f"Connecting to Postgres...")

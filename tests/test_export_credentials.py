@@ -1,8 +1,8 @@
 """export_from_postgres asks for the password libpq actually sends (NEEDS-YOU #93).
 
 The docs used to say POSTGRES_PASSWORD, which the script only checked for
-presence and never sent. The presence check now follows libpq: PGPASSWORD, a
-pgpass file, or DATABASE_URL. No database is opened and no value is printed.
+presence and never sent. The presence check now follows libpq: PGPASSWORD or a
+pgpass file, each with PGUSER, or DATABASE_URL. No database is opened and no value is printed.
 """
 from __future__ import annotations
 
@@ -22,6 +22,7 @@ CRED_VARS = ("DATABASE_URL", "PGPASSWORD", "PGPASSFILE", "POSTGRES_PASSWORD")
 def exp(monkeypatch, tmp_path):
     for k in CRED_VARS:
         monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("PGUSER", "a_reader")
     # Point every default pgpass location at an empty temp dir.
     monkeypatch.setenv("APPDATA", str(tmp_path / "appdata"))
     monkeypatch.setenv("HOME", str(tmp_path / "home"))
@@ -53,6 +54,16 @@ def test_postgres_password_alone_is_not_a_credential(exp, monkeypatch):
 def test_pgpassword_is_a_credential(exp, monkeypatch):
     monkeypatch.setenv("PGPASSWORD", "x")
     assert exp.has_credentials() is True
+
+
+def test_a_password_without_a_user_is_not_a_credential_and_no_user_is_guessed(exp, monkeypatch, capsys):
+    monkeypatch.delenv("PGUSER")
+    monkeypatch.setenv("PGPASSWORD", "x")
+    assert exp.has_credentials() is False
+    assert "@" not in exp.DB_URL
+    with pytest.raises(SystemExit):
+        exp.export()
+    assert "PGUSER" in capsys.readouterr().err
 
 
 def test_pgpassfile_is_a_credential(exp, monkeypatch, tmp_path):
