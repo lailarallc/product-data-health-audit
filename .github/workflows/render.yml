@@ -144,7 +144,7 @@ jobs:
         if: success() && github.ref == 'refs/heads/main'
         run: |
           mkdir -p _site/quarto/assets _site/output
-          cp index.html .nojekyll _site/
+          cp index.html favicon.svg favicon.ico .nojekyll _site/
           cp -r assets _site/assets 2>/dev/null || true
           cp quarto/report.html quarto/report.pdf _site/quarto/
           cp quarto/dashboard.html quarto/tearsheet.pdf _site/quarto/

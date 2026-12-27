@@ -261,7 +261,9 @@ ui <- page_navbar(
       tags$meta(property = "og:image:height", content = "630"),
       tags$meta(property = "og:image:alt", content = "Data Debt Calculator"),
       tags$meta(name = "twitter:card", content = "summary_large_image"),
-      tags$meta(name = "twitter:image", content = "https://lailarallc.com/og/s/calculator.png")
+      tags$meta(name = "twitter:image", content = "https://lailarallc.com/og/s/calculator.png"),
+      tags$link(rel = "icon", type = "image/svg+xml", href = "favicon.svg"),
+      tags$link(rel = "alternate icon", href = "favicon.ico", sizes = "any")
     ),
     tags$style(HTML("
       .navbar { padding-top: 0.4rem; padding-bottom: 0.4rem;
