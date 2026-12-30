@@ -35,12 +35,12 @@ PAL <- list(
   red_light  = "#ee8880",
   chicago    = "#1f2e7a",
   chicago_lt = "#8e9ad0",
-  hk         = "#158f75",
-  hk_dark    = "#0c6552",
-  tokyo      = "#b82d4a",
-  tokyo_lt   = "#e68a9a",
-  sg         = "#ee8a2a",
-  sg_dark    = "#7a3d10",
+  hk         = "#00775a",
+  hk_dark    = "#195947",
+  tokyo      = "#b04468",
+  tokyo_lt   = "#ee91ab",
+  sg         = "#3a8fd0",
+  sg_dark    = "#024671",
   ink        = "#0d0d0d",
   text       = "#333333",
   text_sec   = "#595959",
@@ -49,8 +49,8 @@ PAL <- list(
   surface    = "#f2f2f2",
   # Backward-compatible aliases
   navy       = "#1f2e7a",
-  coral      = "#b82d4a",
-  teal       = "#158f75",
+  coral      = "#b04468",
+  teal       = "#00775a",
   blue       = "#1f2e7a",
   blue_muted = "#8e9ad0",
   text_muted = "#595959",
@@ -91,7 +91,7 @@ debt_density <- function(N, C, A) {
 
 density_band <- function(d) {
   if (is.na(d))         list(label = "n/a",         color = PAL$text_sec,  bg = PAL$surface,  body = "Set inputs to see your density score.")
-  else if (d <  1000)   list(label = "Healthy",   color = "#0c6552",     bg = "#e4f5f0",    body = "Below $1,000 per $1M of revenue. The data is clean enough that defects don't show up in chargeback dollars.")
+  else if (d <  1000)   list(label = "Healthy",   color = "#195947",     bg = "#e1ede8",    body = "Below $1,000 per $1M of revenue. The data is clean enough that defects don't show up in chargeback dollars.")
   else if (d <  3000)   list(label = "Typical",   color = PAL$chicago,   bg = "#e8eaf4",    body = "$1,000-$3,000 per $1M is typical for specialty food and CPG without a managed product data process.")
   else if (d <  5000)   list(label = "Elevated",  color = PAL$red,       bg = "#fce8e7",    body = "$3,000-$5,000 per $1M means defects are concentrated in the SKUs that move volume.")
   else                  list(label = "Serious",   color = PAL$red,       bg = "#fce8e7",    body = "Above $5,000 per $1M. The catalog is paying chargebacks at a rate that materially affects net margin.")
@@ -99,13 +99,13 @@ density_band <- function(d) {
 
 readiness_band <- function(P) {
   if (P >= 0.9) list(label = "Likely ready",
-                     color = "#0c6552",     bg = "#e4f5f0",
+                     color = "#195947",     bg = "#e1ede8",
                      body  = "Your pass rate clears the bar. Maintain it through the GS1 transition window.")
   else if (P >= 0.7) list(label = "On track",
                           color = PAL$chicago,  bg = "#e8eaf4",
                           body  = "Failing SKUs are a manageable workload. Address them ahead of Sunrise 2027.")
   else if (P >= 0.4) list(label = "At risk",
-                          color = "#7e1f34",    bg = "#fbe9ed",
+                          color = "#6f1037",    bg = "#fee8ed",
                           body  = "Less than 70% passing. The failing SKUs are blockers for both compliance transitions.")
   else list(label = "Not ready",
             color = PAL$red,       bg = "#fce8e7",
@@ -170,7 +170,7 @@ theme_calc <- function() {
       panel.grid.major.y = element_line(color = PAL$gridline, linewidth = 0.3),
       axis.text          = element_text(color = PAL$text_sec),
       axis.title         = element_text(color = PAL$text_sec, size = 11),
-      plot.title         = element_text(family = "Playfair Display",
+      plot.title         = element_text(family = "Source Serif 4",
                                          face = "bold", color = PAL$ink,
                                          hjust = 0, size = 14),
       plot.subtitle      = element_text(color = PAL$text_sec, hjust = 0,
@@ -197,17 +197,17 @@ theme_bs <- bs_theme(
   warning = PAL$tokyo,
   danger = PAL$red,
   base_font = font_google("Source Sans 3", local = FALSE),
-  heading_font = font_google("Playfair Display", local = FALSE)
+  heading_font = font_google("Source Serif 4", local = FALSE)
 ) |>
   bs_add_rules(sprintf("
     .stat-card { background: #ffffff; border-radius: 2px; padding: 14px 16px;
                  border-left: 4px solid %s; }
-    .stat-card .stat-num { font-family: 'Playfair Display', Georgia, serif;
+    .stat-card .stat-num { font-family: 'Source Serif 4', Georgia, serif;
                            font-size: 1.8rem; font-weight: 700; color: %s;
                            line-height: 1.0; }
     .stat-card .stat-lbl { color: %s; font-size: 0.85rem; margin-top: 2px; }
     .stat-card .stat-sub { color: %s; font-size: 0.75rem; margin-top: 6px; }
-    .lead-num { font-family: 'Playfair Display', Georgia, serif;
+    .lead-num { font-family: 'Source Serif 4', Georgia, serif;
                 font-size: 3rem; font-weight: 700; color: %s; line-height: 1; }
     .lead-lbl { color: %s; font-size: 0.95rem; margin-top: 4px; }
     .pill { display: inline-block; padding: 2px 10px; border-radius: 2px;
@@ -272,7 +272,7 @@ ui <- page_navbar(
       .navbar { padding-top: 0.4rem; padding-bottom: 0.4rem;
                 background-color: #f5f3ee !important;
                 border-bottom: 1px solid #d9d9d9 !important; }
-      .navbar-brand { font-family: 'Playfair Display', Georgia, serif !important;
+      .navbar-brand { font-family: 'Source Serif 4', Georgia, serif !important;
                       font-weight: 700; letter-spacing: -0.01em;
                       color: #0d0d0d !important; }
       .navbar-nav .nav-link { color: #333333 !important; }
