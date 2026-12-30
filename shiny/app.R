@@ -31,7 +31,7 @@ suppressPackageStartupMessages({
 # ---- palette (Lailara Design System v2) ----------------------------------
 PAL <- list(
   canvas     = "#f5f3ee",
-  red        = "#cc100a",
+  red        = "#b04468",
   red_light  = "#ee8880",
   chicago    = "#1f2e7a",
   chicago_lt = "#8e9ad0",
