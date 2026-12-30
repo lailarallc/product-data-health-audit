@@ -235,7 +235,10 @@ built_by_line <- function() {
     style = "margin-top:24px;",
     HTML(paste0(
       'Built by <a href="https://lailarallc.com" target="_blank" ',
-      'rel="noopener">Lailara LLC</a>: data hygiene and process hygiene.'
+      'rel="noopener">Lailara LLC</a>: data operations, data and process hygiene, and business intelligence. <a href="https://lailarallc.com/contact" target="_blank" ',
+      'rel="noopener">Write to me</a>. <a href="https://lailarallc.com/work" target="_blank" ',
+      'rel="noopener">See more examples</a>. ',
+      'Cinderhaven Provisions is an invented company, and its figures are a synthetic dataset.'
     ))
   )
 }
