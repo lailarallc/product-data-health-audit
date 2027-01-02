@@ -64,6 +64,9 @@ chargebacks <- chargebacks |>
     pricing_error = "Pricing error",
     damaged       = "Damaged goods",
     late_delivery = "Late delivery",
+    late_fee      = "Late delivery",
+    short_case_fine = "Short shipment",
+    asn_fine      = "Ship notice late or missing",
     short_ship    = "Short shipment"))
 
 n_chargeback_months <- length(unique(chargebacks$month))
