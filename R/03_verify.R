@@ -235,6 +235,7 @@ hr("10. PROMO EFFECTIVENESS — lift_pct distribution")
 lp <- promo_effectiveness$lift_pct
 cat(sprintf("  promotions with computable lift: %d / %d\n",
             sum(!is.na(lp)), length(lp)))
+if (all(is.na(lp))) cat("  not in this data: what the promotions cost and how much they lifted sales\n") else
 cat(sprintf("  median lift=%.1f%%  mean=%.1f%%  q25=%.1f%%  q75=%.1f%%\n",
             100*median(lp, na.rm=TRUE), 100*mean(lp, na.rm=TRUE),
             100*quantile(lp,.25,na.rm=TRUE), 100*quantile(lp,.75,na.rm=TRUE)))

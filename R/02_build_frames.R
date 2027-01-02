@@ -507,10 +507,16 @@ promo_lift_one <- function(sk, rt, sw, ew) {
                     else pw_per_wk / bl_per_wk - 1)
 }
 
+# Costs, price cuts and lift are in the data together or not at all (owner, 2027-01-01). With no cost
+# anywhere, no lift is worked out: the difference between two ordinary weeks is not a promotion's doing.
+promotions_priced <- any(!is.na(promotions$promo_cost))
+
 promo_lift_metrics <- pmap_dfr(
   list(promotions$sku, promotions$retailer,
        promotions$start_week, promotions$end_week),
   promo_lift_one)
+
+if (!promotions_priced) promo_lift_metrics$lift_pct <- NA_real_
 
 promo_effectiveness <- bind_cols(promotions, promo_lift_metrics) |>
   left_join(sku_dim |> select(sku, product_name, product_line,

@@ -940,7 +940,7 @@ This audit examines product master data quality and its financial impact through
 
 Pricing strategy. The price history and trade spend data are analyzed for their impact on margin before cost of goods by retailer, but no pricing recommendations are made. Pricing is a commercial decision that requires competitive context this dataset does not contain.
 
-Promotional effectiveness. The promotions data is reported as context. A full promotional effectiveness analysis would require control-store matching, cannibalization modeling, and post-promotion baseline measurement, none of which are in scope.
+Promotional effectiveness. The promotions data is reported as context. What the promotions cost and how much they lifted sales are not in this data. A full promotional effectiveness analysis would require control-store matching, cannibalization modeling, and post-promotion baseline measurement, none of which are in scope.
 
 Demand forecasting. Scan data is used to calculate velocity and identify trends. It is not used to project demand. Forecasting requires input from sales, marketing, and category management that a data audit cannot provide.
 
